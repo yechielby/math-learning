@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקו הישר – שיפוע וציור גרף | כיתה ח׳</title>
+<meta name="description" content="שיעור אינטראקטיבי בעברית לכיתה ח׳ על הקו הישר: שיפוע, נקודות חיתוך עם הצירים, ציור גרף ומציאת משוואת ישר. כולל דוגמאות פתורות, מעבדה עם מחוונים, מצב מצגת לכיתה ובוחן עם שאלות חדשות בכל פעם.">
+<style>
+:root{--ink:#26264a;--soft:#6b6b8f;--line:#2f80ed;--rise:#e0457b;--run:#1fb58f;--b:#7c4dff;--gold:#f5a623}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Rubik,Heebo,Arial,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff3d6,#e3efff 55%,#f1e6ff);min-height:100vh;font-size:19px;line-height:1.65}
+button,input,select{font-family:inherit}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-weight:800;font-family:"Cambria Math","Segoe UI",Arial,sans-serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.cr{color:var(--rise)}.cg{color:var(--run)}.cb{color:var(--b)}.cl{color:var(--line)}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg span{position:absolute;font-weight:900;opacity:.07;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 18px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(60,60,120,.12)}
+.logo{font-weight:900;font-size:1.2rem;color:#1d6fd6;text-decoration:none}
+.topr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.home{color:var(--soft);text-decoration:none;font-weight:700;font-size:.95rem}
+.stars{font-weight:800;background:#fff3c4;border-radius:999px;padding:4px 14px;font-size:.95rem}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:16px 16px 90px}
+.hero{text-align:center;padding:26px 8px 10px}
+.hero .big{font-size:4rem;line-height:1}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:6px 0 6px;line-height:1.15}
+.hero h1 span{background:linear-gradient(90deg,#1fb58f,#2f80ed,#a35cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);margin:0 0 14px;font-size:1.12rem}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.toc a{background:#fff;border:2px solid #d8e4ff;border-radius:999px;padding:3px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem}
+.toc a:hover{border-color:var(--line)}
+.btn{background:linear-gradient(180deg,#ffb23f,#ff8a1f);color:#fff;border:0;border-radius:16px;padding:10px 22px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #c96a0c;transition:.1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c96a0c}
+.btn.alt{background:linear-gradient(180deg,#7c9cff,#4c6fe8);box-shadow:0 4px 0 #2f48b0}
+.btn.gr{background:linear-gradient(180deg,#3fd3a5,#1fb58f);box-shadow:0 4px 0 #128a6a}
+.btn.sm{padding:5px 14px;font-size:.95rem;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.sec{background:#fff;border-radius:24px;padding:20px 24px;margin-top:20px;box-shadow:0 6px 20px rgba(60,60,120,.10);scroll-margin-top:70px}
+.sec>h2{margin:0 0 8px;font-size:1.55rem}
+.sec>h2 .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--line);color:#fff;font-size:1.1rem;margin-left:8px;vertical-align:middle}
+.sec p{margin:.5em 0}
+.eqbox{background:#eef5ff;border:2px dashed #9cc2ff;border-radius:16px;padding:10px 16px;font-size:1.7rem;font-weight:800;text-align:center;margin:12px 0}
+.say{color:var(--soft)}
+.tip,.warn,.fun,.ask{border-radius:16px;padding:10px 16px;margin:12px 0}
+.tip{background:#fff6cf;border-right:6px solid #ffc933}
+.warn{background:#ffe5e5;border-right:6px solid #ff5d5d}
+.fun{background:#e0f7ee;border-right:6px solid #1fb58f}
+details.ask{background:#fff0f7;border-right:6px solid #e0457b}
+details.ask summary{cursor:pointer;font-weight:800}
+details.ask div{margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.plane{width:100%;max-width:460px;height:auto;display:block;margin:6px auto;background:#fff;border-radius:14px;border:2px solid #e3e8f8;direction:ltr}
+.plane .gl{stroke:#e9edf7;stroke-width:1}
+.plane .ax{stroke:#555b7a;stroke-width:2}
+.plane .tk{font:600 12px "Segoe UI",Arial,sans-serif;fill:#8a8fae}
+.plane .axn{font:italic 800 16px "Segoe UI",Arial,sans-serif;fill:#555b7a}
+.plane .lb{font:800 15px "Segoe UI",Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.plane.click{cursor:crosshair}
+.plane.tall{max-width:300px}
+body.present .plane.tall{max-width:330px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0}
+.kind{border-radius:18px;padding:10px;text-align:center;background:#f7f9ff}
+.kind .plane{max-width:220px}
+.kind>b{display:block;font-size:1.1rem}
+.kind small{color:var(--soft);display:block;line-height:1.4}
+table.t{border-collapse:collapse;margin:10px auto;font-size:1.05rem;direction:ltr}
+table.t th,table.t td{border:2px solid #e3e3f5;padding:5px 12px;text-align:center;min-width:48px}
+table.t th{background:#eef5ff}
+table.t td.new{background:#e0f7ee;animation:pop .3s}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 44px 6px 6px;margin:6px 0;background:#f7f9ff;border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;right:8px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--line);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.95rem}
+.ex{background:#f7f5ff;border-radius:18px;padding:12px 16px;margin:12px 0}
+.ex h3{margin:0 0 6px;font-size:1.15rem;color:#5b3fd1}
+.ex .ln2{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:8px 0}
+.stepbox{background:#eef6ff;border-radius:16px;padding:10px 16px;min-height:62px;margin:8px 0;font-weight:600}
+.sel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.sel button{border:2px solid #cfd8f5;background:#fff;border-radius:12px;padding:2px 12px;font-weight:800;cursor:pointer}
+.sel button.on{background:var(--line);border-color:var(--line);color:#fff}
+.calc{display:grid;width:fit-content;grid-template-columns:auto auto auto;gap:6px 10px;align-items:center;direction:ltr;background:#fff;border:2px solid #e3e8f8;border-radius:16px;padding:10px 16px;margin:8px 0;font-size:1.2em;max-width:100%;overflow-x:auto}
+.calc .l{font-weight:800;text-align:right;font-family:"Cambria Math","Segoe UI",Arial,sans-serif}
+.calc .e{font-weight:800;white-space:nowrap;font-family:"Cambria Math","Segoe UI",Arial,sans-serif}
+.calc .t{direction:rtl;text-align:right;font-size:.72em;font-weight:700;color:#5b6aa8;background:#eef2ff;border-radius:999px;padding:1px 10px;white-space:nowrap;justify-self:start}
+.calc .e.last{color:#128a6a}.calc .t.last{background:#d9f7e9;color:#128a6a}
+.one{background:linear-gradient(90deg,#eef5ff,#f3ecff);border-radius:16px;padding:10px 16px;margin-top:16px;font-size:1.05rem}
+.calm p{margin:.35em 0}
+.glos div{margin:4px 0}
+/* lab */
+.lab{background:linear-gradient(135deg,#eaf3ff,#f3ecff);border-radius:22px;padding:14px}
+.sl{background:#fff;border-radius:16px;padding:8px 14px;margin:8px 0}
+.sl label{display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:10px}
+.sl output{font-size:1.5rem;direction:ltr;min-width:3ch;text-align:center}
+.sl input[type=range]{width:100%;direction:ltr;height:30px}
+#mR{accent-color:var(--rise)}#bR{accent-color:var(--b)}
+.info{background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:1rem}
+.info div{margin:3px 0}
+.bigeq{font-size:2rem;text-align:center;background:#fff;border-radius:16px;padding:6px;margin:6px 0}
+.chal{background:#fff8e0;border:2px solid #ffd36b;border-radius:16px;padding:8px 14px;margin:8px 0}
+.chal.win{background:#d9f7e9;border-color:#1fb58f}
+label.cb{font-weight:700;font-size:.95rem;cursor:pointer}
+/* cheat sheet */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cheat div{border-radius:16px;padding:10px 14px;background:#f7f9ff;border-top:5px solid var(--c,#2f80ed)}
+.cheat>div>b:first-child{display:block;font-size:1.1rem;margin-bottom:2px}
+.mist li{margin:8px 0}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--soft)}
+.bar{height:12px;background:#e8ecf8;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1fb58f,#2f80ed);transition:width .3s}
+.qtext{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.qtext .plane{max-width:340px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{background:#f4f2ff;border:3px solid #dcd6ff;border-radius:16px;padding:12px;font-size:1.25rem;font-weight:800;cursor:pointer;color:var(--ink);transition:.12s}
+.opt .plane{max-width:200px;margin:0 auto}
+.opt:hover:not([disabled]){border-color:var(--line);transform:translateY(-2px)}
+.opt.right{background:#c8f4df;border-color:#1fb58f}
+.opt.wrong{background:#ffd5d5;border-color:#ff5d5d}
+.numrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ans{font:inherit;font-size:1.3rem;font-weight:800;border:3px solid #cfd2f5;border-radius:14px;padding:6px 12px;width:160px;text-align:center;direction:ltr}
+.ans:focus{outline:0;border-color:var(--line)}
+.hint{color:var(--soft);font-size:.9rem}
+.fb{border-radius:18px;padding:12px 16px;margin-top:16px;animation:pop .25s}
+.fb.good{background:#e0f7ee}.fb.bad{background:#fff0e0}
+.fb b{font-size:1.2rem}
+.fb .btn{margin-top:10px}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{text-align:center;padding:10px}
+.res .big{font-size:4rem;letter-spacing:6px}
+.res h2{font-size:2rem;margin:6px 0}
+.res .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.conf{position:fixed;top:-40px;font-size:1.8rem;z-index:60;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.cta{text-align:center}
+/* presentation mode */
+.pnav{display:none}
+@media(max-width:600px){.top{padding:6px 10px}.logo{font-size:1rem}.stars{display:none}.home{font-size:.85rem}body{font-size:17px}.sec{padding:16px 14px}}
+body.present .bg,body.present .toc,body.present .noP{display:none}
+body.present .wrap{max-width:1280px;padding-bottom:100px}
+body.present .slide{display:none}
+body.present .slide.on{display:block;min-height:calc(100vh - 170px);font-size:1.17em;animation:pop .3s}
+body.present .plane{max-width:560px}
+body.present .kind .plane{max-width:260px}
+body.present .pnav{display:flex;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:40;gap:10px;align-items:center;background:rgba(255,255,255,.95);padding:8px 14px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pnav span{font-weight:800;min-width:70px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<header class="top">
+  <a class="logo" href="#start">📈 הקו הישר</a>
+  <div class="topr">
+    <a class="home" href="../index.html">🏠 כל הנושאים</a>
+    <button class="btn sm alt" id="presBtn" title="מעבר בין שקפים בחיצים, F למסך מלא">🎬 מצב מצגת</button>
+    <div class="stars" id="starCount"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== 0. שער ========== -->
+<section class="hero slide" id="start">
+  <div class="big">📈</div>
+  <h1><span>הקו הישר</span><br>שיפוע וציור גרף</h1>
+  <p>לאט, ברור ובלי לחץ 😊<br>מבינים מה זה <span class="m">y = mx + b</span>, מחשבים שיפוע, מציירים ישר ומוצאים את המשוואה שלו</p>
+  <div class="btns">
+    <a class="btn gr" href="#s0" style="text-decoration:none">🚀 מתחילים ללמוד</a>
+    <a class="btn alt" href="#lab" style="text-decoration:none">🧪 ישר למעבדה</a>
+    <a class="btn" href="#quiz" style="text-decoration:none">🎯 לבוחן</a>
+  </div>
+  <nav class="toc" aria-label="תוכן עניינים">
+    <a href="#s0">😌 לפני שמתחילים</a><a href="#s1">1. מה זה ישר?</a><a href="#s2">2. השיפוע</a><a href="#s3">3. שיפוע משתי נקודות</a><a href="#s4">4. נקודות חיתוך</a><a href="#s5">5. ציור הגרף</a><a href="#s6">6. מציאת משוואה</a><a href="#s7">7. ישרים מקבילים</a><a href="#lab">🧪 מעבדה</a><a href="#s9">⚠️ טעויות</a><a href="#s10">📋 סיכום</a><a href="#quiz">🎯 בוחן</a>
+  </nav>
+  <div class="tip noP" style="text-align:right;max-width:720px;margin:14px auto 0">🎬 <b>מציגים לכיתה?</b> לחצו על <b>"מצב מצגת"</b> למעלה. כל פרק הופך לשקף. עוברים עם החיצים <b>⬅️ ➡️</b> במקלדת (או רווח), <b>F</b> למסך מלא ו־<b>Esc</b> ליציאה. המעבדה והבוחן עובדים גם בתוך המצגת.</div>
+</section>
+
+<!-- ========== 0. לפני שמתחילים ========== -->
+<section class="sec slide" id="s0">
+  <h2><span class="n" style="background:var(--run)">😌</span>רגע, לפני שמתחילים</h2>
+  <div class="fun calm">
+    <p><b>הנושא הזה חדש לגמרי, וזה בסדר גמור לא להבין הכול בפעם הראשונה.</b></p>
+    <p>נלך לאט, צעד אחרי צעד.<br>
+    כל דבר חדש נסביר קודם במילים, אחר כך בציור, ורק בסוף במספרים.</p>
+    <p>מה צריך לדעת מראש? רק לחבר, לחסר, לכפול ולחלק, גם עם מספרים שליליים.<br>
+    את כל השאר נלמד כאן ביחד. 💪</p>
+  </div>
+  <h3>תזכורת: מערכת צירים ונקודה</h3>
+  <div class="cols"><div>
+    <p><b>ציר x</b> הוא הקו השוכב ↔<br>
+    <b>ציר y</b> הוא הקו העומד ↕<br>
+    הם נפגשים בנקודה <span class="m">(0, 0)</span>, שנקראת <b>ראשית הצירים</b>.</p>
+    <p>כל נקודה כותבים כך:</p>
+    <div class="eqbox"><span class="m">(<span class="cg">x</span>, <span class="cr">y</span>)</span></div>
+    <p>המספר <b class="cg">הראשון</b>: כמה ללכת ימינה (או שמאלה, אם הוא שלילי).<br>
+    המספר <b class="cr">השני</b>: כמה לעלות (או לרדת, אם הוא שלילי).</p>
+    <div class="tip">💡 <b>קודם x ואז y</b>, כמו בסדר של האותיות באנגלית.<br>קודם הולכים, אחר כך מטפסים.</div>
+    <div class="stepbox" id="ptOut">👆 לחצו על נקודה כלשהי בגרף ותראו איך כותבים אותה.</div>
+  </div><div id="ptG"></div></div>
+</section>
+
+<!-- ========== 1. מה זה ישר ========== -->
+<section class="sec slide" id="s1">
+  <h2><span class="n">1</span>מה זה בכלל "קו ישר"? 🚕</h2>
+  <p>נתחיל מסיפור.<br>
+  נסיעה במונית עולה <b>3 ₪</b> רק על הכניסה למונית.<br>
+  ועל כל קילומטר משלמים עוד <b>2 ₪</b>.</p>
+  <div class="cols">
+    <div>
+      <p>כמה נשלם? נבנה טבלה.<br>לחצו על הכפתור כדי להוסיף עוד קילומטר:</p>
+      <table class="t" id="taxiT"></table>
+      <div class="row"><button class="btn sm" id="taxiAdd">➕ עוד קילומטר</button><button class="btn sm gr" id="taxiLine">🔗 חברו בקו</button><button class="btn sm alt" id="taxiReset">↺</button></div>
+      <div class="stepbox" id="taxiMsg"></div>
+    </div>
+    <div id="taxiG"></div>
+  </div>
+  <p>שמתם לב? <b>כל הנקודות יושבות על קו ישר אחד!</b><br>
+  זה קורה כי בכל קילומטר מוסיפים <b>בדיוק אותו סכום</b> (2 ₪).</p>
+  <p>את המחיר אפשר לכתוב בתרגיל אחד:</p>
+  <div class="eqbox"><span class="m">y = <span class="cr">2</span>x + <span class="cb">3</span></span></div>
+  <p class="say">x = מספר הקילומטרים, y = המחיר.</p>
+  <p>וכל ישר (חוץ מישר עומד) נכתב באותה תבנית:</p>
+  <div class="eqbox"><span class="m">y = <span class="cr">m</span>x + <span class="cb">b</span></span></div>
+  <div class="cheat">
+    <div style="--c:var(--rise)"><b class="cr">m נקרא "השיפוע"</b>כמה y גדל (או קטן)<br>כשהולכים צעד אחד ימינה.<br>במונית: 2 ₪ לכל ק"מ.</div>
+    <div style="--c:var(--b)"><b class="cb">b נקרא "נקודת החיתוך עם ציר y"</b>איפה הישר פוגש את ציר y.<br>במונית: 3 ₪ על הכניסה.</div>
+  </div>
+  <div class="ex glos"><h3>📖 מילון קטן</h3>
+    <div><b>הצבה</b> = מחליפים אות במספר. למשל מציבים <span class="m">x = 3</span> ב־<span class="m">2x + 1</span> ומקבלים <span class="m">2·3 + 1 = 7</span>.</div>
+    <div><b>שיפוע</b> = כמה הישר תלול, ולאיזה כיוון.</div>
+    <div><b>נקודת חיתוך</b> = המקום שבו הישר חוצה את אחד הצירים.</div>
+  </div>
+  <details class="ask"><summary>🙋 שאלה לכיתה: כמה תעלה נסיעה של 10 ק"מ?</summary><div>
+    <div class="calc" data-c='[["y","= 2x + 3","המשוואה"],["y","= 2·10 + 3","מציבים x = 10"],["","= 20 + 3","מחשבים"],["","= 23","התוצאה"]]'></div>
+    <div>23 ₪. לא היינו צריכים להמשיך את הטבלה! 💪</div></div></details>
+  <div class="one">💡 <b>במשפט אחד:</b> ישר הוא <span class="m">y = mx + b</span>. ה־m אומר כמה הוא תלול, וה־b אומר איפה הוא פוגש את ציר y.</div>
+</section>
+
+<!-- ========== 2. השיפוע ========== -->
+<section class="sec slide" id="s2">
+  <h2><span class="n">2</span>השיפוע <span class="m cr">m</span>: כמה תלול הישר? ⛰️</h2>
+  <p>דמיינו שאתם הולכים על הישר <b>ימינה</b>.<br>
+  השיפוע עונה על שאלה אחת:</p>
+  <div class="eqbox" style="direction:rtl;font-size:1.4rem">בכל צעד ימינה, כמה אני <span class="cr">עולה</span> או <span class="cr">יורד</span>?</div>
+  <div class="tip">📖➡️ <b>טיפ חשוב!</b><br>
+  בעברית קוראים מימין לשמאל.<br>
+  אבל <b>גרף תמיד קוראים משמאל לימין</b> ➡️, כמו שהמספרים בציר x גדלים.</div>
+  <div class="kinds" id="kinds"></div>
+  <div class="fun">🎢 <b>מספר גדול יותר = ישר תלול יותר.</b><br>
+  <span class="m">y = 5x</span> תלול מאוד.<br>
+  <span class="m">y = x</span> באמצע.<br>
+  <span class="m">y = <span class="fr"><i>1</i><i>2</i></span>x</span> כמעט שטוח.</div>
+  <h3>ומה אם השיפוע הוא שבר? 🍕</h3>
+  <div class="cols"><div>
+    <p>שיפוע <span class="m">m = <span class="fr"><i class="cr">2</i><i class="cg">3</i></span></span> אומר:</p>
+    <p>👣 הולכים <b class="cg">3 ימינה</b> (המספר למטה)<br>
+    ⬆️ ועולים <b class="cr">2 למעלה</b> (המספר למעלה)</p>
+    <p>וזהו, הגענו שוב לישר! זו "מדרגה" אחת.</p>
+    <p class="say">ושיפוע 2? זה כמו <span class="m"><span class="fr"><i>2</i><i>1</i></span></span>: צעד 1 ימינה, 2 למעלה.</p>
+  </div><div id="fracG"></div></div>
+  <details class="ask"><summary>🙋 שאלה לכיתה: מה יותר תלול, שיפוע 3 או שיפוע <span class="m">−3</span>?</summary><div><b>אותה תלילות בדיוק!</b><br>אחד עולה ואחד יורד.<br>הסימן (+ או −) אומר את <b>הכיוון</b>. המספר אומר את <b>התלילות</b>.</div></details>
+  <div class="one">💡 <b>במשפט אחד:</b> שיפוע חיובי = הישר עולה ↗, שיפוע שלילי = הישר יורד ↘, ומספר גדול = ישר תלול.</div>
+</section>
+
+<!-- ========== 3. שיפוע משתי נקודות ========== -->
+<section class="sec slide" id="s3">
+  <h2><span class="n">3</span>חישוב שיפוע משתי נקודות 📏</h2>
+  <p>נתונות שתי נקודות על הישר.<br>
+  אפשר לחשב את השיפוע בעזרת נוסחה:</p>
+  <div class="eqbox"><span class="m">m = <span class="fr"><i class="cr">y₂ − y₁</i><i class="cg">x₂ − x₁</i></span></span></div>
+  <p>🔴 <b>למעלה:</b> כמה <span class="cr">עלינו</span> (ההפרש בין ה־y־ים).<br>
+  🟢 <b>למטה:</b> כמה <span class="cg">הלכנו ימינה</span> (ההפרש בין ה־x־ים).</p>
+  <div class="tip">🧩 <b>איך לא מתבלבלים?</b> לפני שמציבים, כותבים מי זה מי:<br>
+  הנקודה הראשונה היא <span class="m">(x₁, y₁)</span>, והשנייה היא <span class="m">(x₂, y₂)</span>.</div>
+  <div class="ex"><h3>דוגמה 1: הנקודות <span class="m">(1, 2)</span> ו־<span class="m">(4, 8)</span></h3>
+    <p><b>שלב א׳: מי זה מי?</b></p>
+    <table class="t"><tr><th>x₁</th><th>y₁</th><th>x₂</th><th>y₂</th></tr><tr><td>1</td><td>2</td><td>4</td><td>8</td></tr></table>
+    <p><b>שלב ב׳: נוסחה, הצבה, חישוב:</b></p>
+    <div class="calc" data-c='[["m","= (y₂ − y₁) / (x₂ − x₁)","הנוסחה"],["","= (8 − 2) / (4 − 1)","מציבים"],["","= 6 / 3","מחשבים למעלה ולמטה"],["","= 2","התוצאה ✅"]]'></div>
+    <p>השיפוע 2 הוא <b>חיובי</b>, כלומר הישר <b>עולה</b>.</p></div>
+  <div class="ex"><h3>דוגמה 2: הנקודות <span class="m">(−2, 5)</span> ו־<span class="m">(2, −3)</span></h3>
+    <p><b>שלב א׳: מי זה מי?</b></p>
+    <table class="t"><tr><th>x₁</th><th>y₁</th><th>x₂</th><th>y₂</th></tr><tr><td>−2</td><td>5</td><td>2</td><td>−3</td></tr></table>
+    <p><b>שלב ב׳: נוסחה, הצבה, חישוב:</b></p>
+    <div class="calc" data-c='[["m","= (y₂ − y₁) / (x₂ − x₁)","הנוסחה"],["","= (−3 − 5) / (2 − (−2))","מציבים"],["","= −8 / 4","מחשבים"],["","= −2","התוצאה ✅"]]'></div>
+    <p>השיפוע <span class="m">−2</span> הוא <b>שלילי</b>, כלומר הישר <b>יורד</b>.</p>
+    <p class="say">שימו לב למינוס כפול: <span class="m">2 − (−2) = 2 + 2 = 4</span></p></div>
+  <h3>🔬 נסו בעצמכם: לחצו על שתי נקודות בגרף</h3>
+  <div class="cols"><div id="measG"></div><div><div class="stepbox" id="measOut"></div><div class="row"><button class="btn sm alt" id="measReset">↺ מחדש</button></div></div></div>
+  <div class="one">💡 <b>במשפט אחד:</b> שיפוע = ההפרש ב־y חלקי ההפרש ב־x, ותמיד באותו סדר למעלה ולמטה.</div>
+</section>
+
+<!-- ========== 4. נקודות חיתוך ========== -->
+<section class="sec slide" id="s4">
+  <h2><span class="n">4</span>נקודות החיתוך עם הצירים ✂️</h2>
+  <p>ישר חוצה את הצירים בשתי נקודות.<br>
+  יש טריק אחד לשתיהן: <b>מאפסים את האות השנייה</b>.</p>
+  <div class="cols"><div>
+    <h3 class="cb">① חיתוך עם ציר y</h3>
+    <p>כל נקודה על ציר y היא בדיוק מעל או מתחת לראשית.<br>
+    לכן אצלה <span class="m">x = 0</span>.</p>
+    <p>דוגמה: הישר <span class="m">y = 2x − 4</span></p>
+    <div class="calc" data-c='[["y","= 2x − 4","המשוואה"],["y","= 2·0 − 4","מציבים x = 0"],["","= 0 − 4","מחשבים"],["","= −4","התוצאה ✅"]]'></div>
+    <p>נקודת החיתוך: <span class="m cb">(0, −4)</span>.<br>
+    <span class="say">קיצור דרך: זה תמיד פשוט ה־b מהמשוואה!</span></p>
+  </div><div id="interG"></div></div>
+  <h3 class="cl">② חיתוך עם ציר x</h3>
+  <p>כל נקודה על ציר x היא בגובה 0.<br>
+  לכן אצלה <span class="m">y = 0</span>. מציבים ופותרים:</p>
+  <div class="calc" data-c='[["y","= 2x − 4","המשוואה"],["0","= 2x − 4","מציבים y = 0"],["4","= 2x","מוסיפים 4 לשני הצדדים"],["2","= x","מחלקים ב־2"]]'></div>
+  <p>נקודת החיתוך: <span class="m cl">(2, 0)</span> ✅</p>
+  <div class="tip">💡 <b>איך זוכרים?</b><br>
+  חיתוך עם ציר <b>y</b> ⬅ מציבים <span class="m">x = 0</span><br>
+  חיתוך עם ציר <b>x</b> ⬅ מציבים <span class="m">y = 0</span><br>
+  תמיד מאפסים את <b>האות השנייה</b>!</div>
+  <details class="ask"><summary>🙋 שאלה לכיתה: איפה <span class="m">y = 3x + 6</span> חותך את ציר x?</summary><div>
+    <div class="calc" data-c='[["0","= 3x + 6","מציבים y = 0"],["−6","= 3x","מחסירים 6 משני הצדדים"],["−2","= x","מחלקים ב־3"]]'></div>
+    <div>הנקודה <span class="m">(−2, 0)</span>. וציר y? ב־<span class="m">(0, 6)</span>.</div></div></details>
+  <div class="one">💡 <b>במשפט אחד:</b> ציר y ⬅ מציבים <span class="m">x = 0</span>. ציר x ⬅ מציבים <span class="m">y = 0</span>.</div>
+</section>
+
+<!-- ========== 5. ציור הגרף ========== -->
+<section class="sec slide" id="s5">
+  <h2><span class="n">5</span>איך מציירים את הגרף? ✏️</h2>
+  <p>יש שתי דרכים.<br>שתיהן מגיעות לאותו ישר בדיוק. בחרו את זו שנוחה לכם.</p>
+  <div class="cols"><div class="ex" style="margin:0"><h3>דרך א׳: טבלה 📋</h3>
+    <ol class="steps"><li>בוחרים 3 מספרים בתור x.<br><span class="say">למשל 0, 1, 2.</span></li><li>מציבים כל אחד במשוואה<br>ומחשבים את y.</li><li>מסמנים את 3 הנקודות<br>ומחברים בסרגל.</li></ol>
+    <p class="say">למה 3 ולא 2? הנקודה השלישית היא <b>בדיקה</b>.<br>אם היא לא על הקו, יש טעות בחישוב.</p>
+  </div><div class="ex" style="margin:0"><h3>דרך ב׳: מדרגות 🪜</h3>
+    <ol class="steps"><li>מסמנים את <span class="m cb">b</span> על ציר y.</li><li>הולכים <b class="cg">ימינה</b><br>לפי המספר <b>למטה</b> בשיפוע.</li><li>עולים או יורדים<br>לפי המספר <b>למעלה</b> בשיפוע.</li><li>עוד מדרגה, ומעבירים קו.</li></ol>
+  </div></div>
+  <h3>🎬 בואו נצייר יחד, צעד אחר צעד</h3>
+  <p class="say">בחרו משוואה ולחצו "הצעד הבא":</p>
+  <div class="sel" id="drawSel"></div>
+  <div class="cols"><div id="drawG"></div><div>
+    <div class="stepbox" id="drawMsg"></div>
+    <div class="row"><button class="btn gr" id="drawNext">הצעד הבא ⬅</button><button class="btn sm alt" id="drawReset">↺ מההתחלה</button></div>
+    <table class="t" id="drawT"></table>
+  </div></div>
+  <div class="one">💡 <b>במשפט אחד:</b> מתחילים ב־b על ציר y, ועושים מדרגות לפי השיפוע.</div>
+</section>
+
+<!-- ========== 6. מציאת משוואה ========== -->
+<section class="sec slide" id="s6">
+  <h2><span class="n">6</span>מציאת משוואת הישר 🕵️</h2>
+  <p>עכשיו הפוך: יש לנו מידע על הישר, וצריך למצוא את המשוואה.<br>
+  המטרה תמיד אותה מטרה: <b>למצוא את <span class="m cr">m</span> ואת <span class="m cb">b</span></b>.</p>
+  <div class="ex"><h3>מקרה 1: נתון שיפוע ונקודה</h3>
+    <p>מצאו את משוואת הישר ששיפועו <span class="m">3</span><br>ועובר דרך הנקודה <span class="m">(2, 1)</span>.</p>
+    <div class="calc" data-c='[["y","= mx + b","התבנית"],["y","= 3x + b","מציבים m = 3"],["1","= 3·2 + b","מציבים את הנקודה: x = 2, y = 1"],["1","= 6 + b","מחשבים"],["−5","= b","מחסירים 6 משני הצדדים"]]'></div>
+    <p>✅ המשוואה: <span class="m">y = 3x − 5</span></p></div>
+  <div class="ex"><h3>מקרה 2: נתונות שתי נקודות</h3>
+    <p>מצאו את משוואת הישר שעובר דרך <span class="m">(1, 5)</span> ו־<span class="m">(3, 1)</span>.</p>
+    <p><b>שלב א׳: השיפוע</b> (כמו בפרק 3)</p>
+    <div class="calc" data-c='[["m","= (y₂ − y₁) / (x₂ − x₁)","הנוסחה"],["","= (1 − 5) / (3 − 1)","מציבים"],["","= −4 / 2","מחשבים"],["","= −2","השיפוע ✅"]]'></div>
+    <p><b>שלב ב׳: ה־b</b> (כמו במקרה 1, עם הנקודה <span class="m">(1, 5)</span>)</p>
+    <div class="calc" data-c='[["y","= −2x + b","מציבים m = −2"],["5","= −2·1 + b","מציבים x = 1, y = 5"],["5","= −2 + b","מחשבים"],["7","= b","מוסיפים 2 לשני הצדדים"]]'></div>
+    <p>✅ המשוואה: <span class="m">y = −2x + 7</span></p>
+    <p class="say">בדיקה עם הנקודה השנייה <span class="m">(3, 1)</span>: <span class="m">−2·3 + 7 = 1</span> ✔️</p></div>
+  <div class="ex"><h3>מקרה 3: נתון גרף</h3>
+    <div class="cols"><div id="readG"></div><div>
+      <p><b>① איפה הישר פוגש את ציר y?</b><br>ב־<span class="m cb">(0, −1)</span>, אז <span class="m cb">b = −1</span>.</p>
+      <p><b>② סופרים מדרגה אחת:</b><br><b class="cg">2 ימינה</b> ו־<b class="cr">3 למעלה</b>,<br>אז <span class="m cr">m = <span class="fr"><i>3</i><i>2</i></span></span>.</p>
+      <p>✅ <span class="m">y = <span class="fr"><i>3</i><i>2</i></span>x − 1</span></p>
+    </div></div></div>
+  <div class="tip">🔎 <b>איך בודקים אם נקודה נמצאת על ישר?</b><br>
+  מציבים את ה־x שלה. אם יוצא ה־y שלה, היא על הישר.<br>
+  האם <span class="m">(4, 7)</span> על הישר <span class="m">y = 3x − 5</span>?
+  <div class="calc" data-c='[["y","= 3x − 5","המשוואה"],["","= 3·4 − 5","מציבים x = 4"],["","= 12 − 5","מחשבים"],["","= 7","יצא 7, בדיוק ה־y ✔️"]]'></div>
+  כן, הנקודה על הישר!</div>
+  <div class="one">💡 <b>במשפט אחד:</b> מוצאים את m, מציבים נקודה במקום x ו־y, ופותרים כדי למצוא את b.</div>
+</section>
+
+<!-- ========== 7. ישרים מקבילים ========== -->
+<section class="sec slide" id="s7">
+  <h2><span class="n">7</span>ישרים מקבילים 🛤️</h2>
+  <div class="cols"><div>
+    <p>ישרים מקבילים הם כמו פסי רכבת:<br>הם אף פעם לא נפגשים.</p>
+    <p>הם "תלולים באותה מידה", ולכן:</p>
+    <div class="eqbox" style="font-size:1.3rem">ישרים מקבילים = <b class="cr">אותו שיפוע</b></div>
+    <p>בגרף כל הישרים עם שיפוע <span class="m cr">2</span>.<br>רק ה־<span class="m cb">b</span> שונה:</p>
+    <p><span class="m" style="color:#2f80ed">y = 2x + 3</span><br><span class="m" style="color:#e0457b">y = 2x</span><br><span class="m" style="color:#1fb58f">y = 2x − 4</span></p>
+  </div><div id="parG"></div></div>
+  <h3>שני ישרים מיוחדים</h3>
+  <p>➖ <b>ישר שוכב</b>, למשל <span class="m">y = 3</span>: לא עולה ולא יורד, אז השיפוע שלו <span class="m">0</span>.<br>
+  ↕ <b>ישר עומד</b>, למשל <span class="m">x = 2</span>: <b>אין לו שיפוע</b> בכלל (בנוסחה היינו מחלקים ב־0).</p>
+  <details class="ask"><summary>🙋 שאלה לכיתה: איזה ישר מקביל ל־<span class="m">y = −x + 2</span> ועובר בראשית?</summary><div>מקביל ⬅ אותו שיפוע, <span class="m">−1</span>.<br>עובר בראשית <span class="m">(0, 0)</span> ⬅ <span class="m">b = 0</span>.<br>התשובה: <span class="m">y = −x</span></div></details>
+  <div class="one">💡 <b>במשפט אחד:</b> מקבילים = אותו m, b שונה.</div>
+</section>
+
+<!-- ========== 8. מעבדה ========== -->
+<section class="sec slide" id="lab">
+  <h2><span class="n" style="background:var(--b)">🧪</span>מעבדת הישרים</h2>
+  <p class="say">הזיזו את המחוונים וראו מה קורה לישר. מה משנה <span class="m cr">m</span>? מה משנה <span class="m cb">b</span>?</p>
+  <div class="lab cols">
+    <div id="labG"></div>
+    <div>
+      <div class="bigeq" id="labEq"></div>
+      <div class="sl"><label for="mR"><span>שיפוע <span class="m cr">m</span></span><output id="mO" class="cr"></output></label><input type="range" id="mR" min="-4" max="4" step="0.25" value="1"></div>
+      <div class="sl"><label for="bR"><span>חיתוך עם ציר y <span class="m cb">b</span></span><output id="bO" class="cb"></output></label><input type="range" id="bR" min="-8" max="8" step="1" value="2"></div>
+      <div class="row" style="justify-content:flex-start">
+        <label class="cb"><input type="checkbox" id="triC" checked> משולש שיפוע</label>
+        <label class="cb"><input type="checkbox" id="intC" checked> נקודות חיתוך</label>
+      </div>
+      <div class="info" id="labInfo"></div>
+      <div class="row"><button class="btn sm alt" id="pinB">📌 נעצו את הישר</button><button class="btn sm alt" id="clrB">🧹 נקו נעוצים</button></div>
+      <div class="chal" id="chal"><b>🎯 אתגר "פגעו בכוכבים":</b> כוונו את המחוונים כך שהישר יעבור דרך <b>שני הכוכבים</b>.<div id="chalMsg" class="say"></div><div class="row" style="justify-content:flex-start"><button class="btn sm" id="chalB">⭐ אתגר חדש</button><button class="btn sm alt" id="chalOff">הסתירו</button></div></div>
+    </div>
+  </div>
+  <div class="fun">🔍 <b>נסו לגלות:</b> מה קורה כש־<span class="m">m = 0</span>? כשמזיזים רק את <span class="m">b</span>, הישרים הנעוצים <b>מקבילים</b>? מתי הישר עובר דרך הראשית?</div>
+</section>
+
+<!-- ========== 9. טעויות ========== -->
+<section class="sec slide" id="s9">
+  <h2><span class="n" style="background:#ff5d5d">⚠️</span>טעויות נפוצות (ואיך להימנע מהן)</h2>
+  <ul class="mist">
+    <li>❌ <b>קוראים את הגרף מימין לשמאל</b> ומקבלים שיפוע עם הסימן ההפוך. ✅ תמיד משמאל לימין, כמו ציר x.</li>
+    <li>❌ <span class="m">y = 3 − 2x</span>: "השיפוע הוא 3". ✅ השיפוע הוא <b>המספר שצמוד ל־x</b>, כלומר <span class="m">−2</span>, ו־<span class="m">b = 3</span>.</li>
+    <li>❌ <span class="m"><span class="fr"><i>x₂ − x₁</i><i>y₂ − y₁</i></span></span> (הפוך). ✅ <b>y למעלה</b>, x למטה: "עלייה חלקי ריצה".</li>
+    <li>❌ <span class="m"><span class="fr"><i>y₂ − y₁</i><i>x₁ − x₂</i></span></span> (סדר מעורבב). ✅ אותו סדר למעלה ולמטה.</li>
+    <li>❌ שוכחים סוגריים עם מספרים שליליים: <span class="m">3 − −2</span>. ✅ <span class="m">3 − (−2) = 5</span>.</li>
+    <li>❌ "b הוא החיתוך עם ציר x". ✅ <span class="m">b</span> הוא החיתוך עם ציר <b>y</b>, בנקודה <span class="m">(0, b)</span>.</li>
+    <li>❌ סופרים משבצות בלי לבדוק את קנה המידה של הצירים. ✅ בודקים כמה שווה כל משבצת!</li>
+    <li>❌ "לישר <span class="m">y = 4</span> אין שיפוע". ✅ יש לו: שיפוע <span class="m">0</span>. רק לישר <b>אנכי</b> (כמו <span class="m">x = 4</span>) אין שיפוע.</li>
+  </ul>
+</section>
+
+<!-- ========== 10. סיכום ========== -->
+<section class="sec slide" id="s10">
+  <h2><span class="n" style="background:var(--gold)">📋</span>דף סיכום</h2>
+  <div class="cheat">
+    <div style="--c:var(--line)"><b>משוואת הישר</b><span class="m">y = mx + b</span><br><span class="m">m</span> – השיפוע, <span class="m">b</span> – החיתוך עם ציר y</div>
+    <div style="--c:var(--rise)"><b>שיפוע משתי נקודות</b><span class="m">m = <span class="fr"><i>y₂ − y₁</i><i>x₂ − x₁</i></span></span></div>
+    <div style="--c:var(--run)"><b>סימן השיפוע</b><span class="m">m &gt; 0</span> עולה ↗<br><span class="m">m &lt; 0</span> יורד ↘<br><span class="m">m = 0</span> אופקי →<br>ישר אנכי: אין שיפוע</div>
+    <div style="--c:var(--b)"><b>נקודות חיתוך</b>ציר y: מציבים <span class="m">x = 0</span> ⇐ <span class="m">(0, b)</span><br>ציר x: מציבים <span class="m">y = 0</span> ופותרים</div>
+    <div style="--c:var(--gold)"><b>ציור ישר</b>טבלה עם 3 נקודות, או: מתחילים ב־b ועושים מדרגות (מכנה ימינה, מונה למעלה)</div>
+    <div style="--c:#a35cf0"><b>מציאת משוואה</b>① מוצאים m ② מציבים נקודה ב־<span class="m">y = mx + b</span> ③ פותרים ל־b</div>
+    <div style="--c:#ff7a59"><b>מקבילים</b>אותו שיפוע, b שונה</div>
+    <div style="--c:#1d6fd6"><b>נקודה על ישר?</b>מציבים x, בודקים אם יוצא ה־y שלה</div>
+  </div>
+</section>
+
+<!-- ========== 11. בוחן ========== -->
+<section class="sec slide" id="quiz">
+  <h2><span class="n" style="background:var(--gold)">🎯</span>הבוחן</h2>
+  <div id="quizBox"></div>
+</section>
+
+</main>
+
+<nav class="pnav" aria-label="ניווט מצגת">
+  <button class="btn sm alt" id="pPrev">➡ הקודם</button>
+  <span id="pCount"></span>
+  <button class="btn sm gr" id="pNext">הבא ⬅</button>
+  <button class="btn sm alt" id="pFull" title="מסך מלא (F)">⛶</button>
+  <button class="btn sm" id="pExit" title="יציאה (Esc)">✕</button>
+</nav>
+
+<script>
+/* ================= כלים ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const MI='−';
+function F(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g,v:n/d}}
+function toF(x){for(let d=1;d<=12;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return F(n,d)}return null}
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const sn=x=>(x<0?MI:'')+Math.abs(x);               // מספר שלם עם מינוס יפה
+function num(x){const f=toF(x);if(!f)return sn(Math.round(x*100)/100);const s=f.n<0?MI:'';return f.d===1?s+Math.abs(f.n):s+fr(Math.abs(f.n),f.d)}
+const par=x=>x<0?`(${num(x)})`:num(x);
+const M=h=>`<span class="m">${h}</span>`;
+function mx(m){return m===1?'x':m===-1?MI+'x':num(m)+'x'}
+function eqRaw(m,b){let t='';if(m!==0)t=mx(m);if(b!==0||m===0){if(t)t+=b>0?' + '+num(b):b<0?` ${MI} `+num(-b):'';else t=num(b)}return 'y = '+t}
+const eq=(m,b)=>M(eqRaw(m,b));
+const pt=(x,y)=>M(`(${num(x)}, ${num(y)})`);
+const close=(a,b)=>Math.abs(a-b)<1e-9;
+/* שרשרת חישוב: כל שורה = [צד שמאל, "= ...", הסבר]. html=true כשהשורות כבר HTML */
+function unpar(t){t=t.trim();if(t[0]!=='('||t.at(-1)!==')')return t;let d=0;for(let i=0;i<t.length;i++){if(t[i]==='(')d++;else if(t[i]===')'){d--;if(d===0&&i<t.length-1)return t}}return t.slice(1,-1)}
+function fmtE(e){const i=e.indexOf(' / ');if(i<0)return e;const pre=e.startsWith('= ')?'= ':'',body=e.slice(pre.length),j=body.indexOf(' / ');return pre+fr(unpar(body.slice(0,j)),unpar(body.slice(j+3)))}
+function calc(rows,html){return `<div class="calc">${rows.map((r,i)=>`<div class="l${i===rows.length-1?' last':''}">${r[0]}</div><div class="e${i===rows.length-1?' last':''}">${html?r[1]:fmtE(r[1])}</div><div class="t${i===rows.length-1?' last':''}">${String(r[2]).replace(/([a-z][₁₂]? = [−-]?[\d/]+(?:, [a-z] = [−-]?[\d/]+)*)/g,'<span class="m">$1</span>')}</div>`).join('')}</div>`}
+const sgn=b=>b<0?` ${MI} ${num(-b)}`:` + ${num(b)}`; // " + 3" / " − 3"
+
+/* ================= מערכת צירים (SVG) ================= */
+function plane(o={}){
+  const xmin=o.xmin??-10,xmax=o.xmax??10,ymin=o.ymin??-10,ymax=o.ymax??10,W=o.W||440,H=o.H||Math.round(W*(ymax-ymin)/(xmax-xmin));
+  const sx=W/(xmax-xmin),sy=H/(ymax-ymin),X=x=>+((x-xmin)*sx).toFixed(2),Y=y=>+((ymax-y)*sy).toFixed(2);
+  let s='';
+  for(let x=Math.ceil(xmin);x<=xmax;x++)s+=`<line class="gl" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}"/>`;
+  for(let y=Math.ceil(ymin);y<=ymax;y++)s+=`<line class="gl" x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}"/>`;
+  const ax=Math.min(Math.max(0,xmin),xmax),ay=Math.min(Math.max(0,ymin),ymax);
+  s+=`<line class="ax" x1="${X(ax)}" y1="0" x2="${X(ax)}" y2="${H}"/><line class="ax" x1="0" y1="${Y(ay)}" x2="${W}" y2="${Y(ay)}"/>`;
+  s+=`<path d="M${W},${Y(ay)} l-10,-5 v10z M${X(ax)},0 l-5,10 h10z" fill="#555b7a"/>`;
+  s+=`<text class="axn" x="${W-8}" y="${Y(ay)-9}" text-anchor="end">${o.xl||'x'}</text><text class="axn" x="${X(ax)+9}" y="18">${o.yl||'y'}</text>`;
+  if(o.nums!==false){
+    const tx=o.tx||((xmax-xmin)>12?2:1),ty=o.ty||((ymax-ymin)>12?2:1);
+    for(let x=Math.ceil(xmin/tx)*tx;x<xmax;x+=tx)if(x&&x>xmin)s+=`<text class="tk" x="${X(x)}" y="${Math.min(Y(ay)+16,H-4)}" text-anchor="middle">${sn(x)}</text>`;
+    for(let y=Math.ceil(ymin/ty)*ty;y<ymax;y+=ty)if(y&&y>ymin)s+=`<text class="tk" x="${Math.max(X(ax)-6,22)}" y="${Y(y)+4}" text-anchor="end">${sn(y)}</text>`;
+    if(ax===0&&ay===0)s+=`<text class="tk" x="${X(0)-6}" y="${Y(0)+16}" text-anchor="end">0</text>`;
+  }
+  (o.lines||[]).forEach(l=>{
+    const st=`stroke="${l.c||'#2f80ed'}" stroke-width="${l.w||4}" stroke-linecap="round"${l.dash?' stroke-dasharray="9 7"':''}${l.op?` opacity="${l.op}"`:''}`;
+    if(l.vx!=null)s+=`<line x1="${X(l.vx)}" y1="0" x2="${X(l.vx)}" y2="${H}" ${st}/>`;
+    else{const a=xmin-1,b=xmax+1;s+=`<line x1="${X(a)}" y1="${Y(l.m*a+l.b)}" x2="${X(b)}" y2="${Y(l.m*b+l.b)}" ${st}/>`}
+  });
+  (o.segs||[]).forEach(g=>{
+    const x1=X(g.x1),y1=Y(g.y1),x2=X(g.x2),y2=Y(g.y2);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${g.c}" stroke-width="${g.w||4}" stroke-linecap="round"${g.dash?' stroke-dasharray="7 6"':''}/>`;
+    if(g.arrow){const an=Math.atan2(y2-y1,x2-x1),L=12,A=.45;s+=`<path d="M${x2},${y2} L${(x2-L*Math.cos(an-A)).toFixed(1)},${(y2-L*Math.sin(an-A)).toFixed(1)} L${(x2-L*Math.cos(an+A)).toFixed(1)},${(y2-L*Math.sin(an+A)).toFixed(1)}z" fill="${g.c}"/>`}
+  });
+  (o.pts||[]).forEach(p=>{
+    const cx=X(p.x),cy=Y(p.y);
+    if(p.star){const R=13,r=5.5;let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}s+=`<path d="${d}z" fill="#ffc933" stroke="#c98a00" stroke-width="1.5"/>`}
+    else s+=`<circle cx="${cx}" cy="${cy}" r="${p.r||7}" fill="${p.c||'#2f80ed'}" stroke="#fff" stroke-width="2.5"/>`;
+  });
+  (o.labels||[]).forEach(t=>{s+=`<text class="lb" x="${X(t.x)+(t.dx||0)}" y="${Y(t.y)+(t.dy||0)}" fill="${t.c||'#26264a'}" text-anchor="${t.a||'middle'}"${t.sz?` style="font-size:${t.sz}px"`:''}>${t.t}</text>`});
+  return `<svg class="plane${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''} data-v="${xmin},${xmax},${ymin},${ymax}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'מערכת צירים'}">${s}</svg>`;
+}
+function toMath(svg,e){const[xmin,xmax,ymin,ymax]=svg.dataset.v.split(',').map(Number),r=svg.getBoundingClientRect();return{x:xmin+(e.clientX-r.left)/r.width*(xmax-xmin),y:ymax-(e.clientY-r.top)/r.height*(ymax-ymin)}}
+const lbl=v=>v<0?'−'+(-v):''+v; // לטקסט בתוך SVG
+function slopeTri(m,x0,y0,k=1){ // משולש שיפוע: ריצה (ירוק) ואז עלייה (ורוד); k מגדיל את המשולש
+  const f=toF(m)||F(Math.round(m*4),4),run=f.d*k,rise=f.n*k;
+  const segs=[{x1:x0,y1:y0,x2:x0+run,y2:y0,c:'#1fb58f',arrow:1},{x1:x0+run,y1:y0,x2:x0+run,y2:y0+rise,c:'#e0457b',arrow:rise!==0}];
+  const labels=[{x:x0+run/2,y:y0,dy:rise>=0?20:-9,t:lbl(run)+' →',c:'#1fb58f'}];
+  if(rise)labels.push({x:x0+run,y:y0+rise/2,dx:8,dy:5,a:'start',t:(rise>0?'↑ ':'↓ ')+lbl(Math.abs(rise)),c:'#e0457b'});
+  return{segs,labels};
+}
+
+/* ================= פרק 0: נקודה במערכת צירים ================= */
+let PT={x:3,y:2};
+function drawPt(){
+  const {x,y}=PT,segs=[];if(x)segs.push({x1:0,y1:0,x2:x,y2:0,c:'#1fb58f',arrow:1});if(y)segs.push({x1:x,y1:0,x2:x,y2:y,c:'#e0457b',arrow:1});
+  $('#ptG').innerHTML=plane({xmin:-6,xmax:6,ymin:-6,ymax:6,cls:'click',id:'ptSvg',segs,pts:[{x:0,y:0,c:'#8a8aa8',r:5},{x,y,c:'#7c4dff',r:8}],labels:[{x,y,dy:y>=0?-14:24,t:`(${lbl(x)}, ${lbl(y)})`,c:'#7c4dff'}],aria:'לחצו על נקודה'});
+  $('#ptSvg').addEventListener('click',e=>{const p=toMath(e.currentTarget,e),q={x:Math.round(p.x),y:Math.round(p.y)};if(Math.abs(q.x)>5||Math.abs(q.y)>5)return;PT=q;drawPt()});
+  const h=x>0?`<b class="cg">${x} ימינה</b>`:x<0?`<b class="cg">${-x} שמאלה</b>`:'<b class="cg">לא זזים</b> ימינה או שמאלה',v=y>0?`<b class="cr">${y} למעלה</b>`:y<0?`<b class="cr">${-y} למטה</b>`:'<b class="cr">לא זזים</b> למעלה או למטה';
+  $('#ptOut').innerHTML=`הנקודה ${pt(x,y)}:<br>יוצאים מהראשית,<br>הולכים ${h},<br>ואז ${v}.<br><span class="say">לחצו על נקודה אחרת בגרף 👆</span>`;
+}
+
+/* ================= פרק 1: מונית ================= */
+let taxiK=0,taxiLn=false;
+function drawTaxi(){
+  let h='<tr><th>ק"מ (x)</th>',r='<tr><th>מחיר ₪ (y)</th>';
+  for(let k=0;k<=taxiK;k++){h+=`<td${k===taxiK&&k?' class="new"':''}>${k}</td>`;r+=`<td${k===taxiK&&k?' class="new"':''}>${3+2*k}</td>`}
+  $('#taxiT').innerHTML=h+'</tr>'+r+'</tr>';
+  const pts=[],segs=[],labels=[];
+  for(let k=0;k<=taxiK;k++)pts.push({x:k,y:3+2*k,c:k?'#2f80ed':'#7c4dff'});
+  if(taxiK>=1){segs.push({x1:0,y1:3,x2:1,y2:3,c:'#1fb58f',w:3,arrow:1},{x1:1,y1:3,x2:1,y2:5,c:'#e0457b',w:3,arrow:1});labels.push({x:1,y:4,dx:8,dy:5,a:'start',t:'+2 ₪',c:'#e0457b'})}
+  $('#taxiG').innerHTML=plane({xmin:-1,xmax:5,ymin:-1,ymax:12,W:300,ty:1,cls:'tall',xl:'ק"מ',yl:'₪',lines:taxiLn?[{m:2,b:3}]:[],segs,pts,labels,aria:'גרף מחיר המונית'});
+  $('#taxiMsg').innerHTML=taxiLn?`הנה הישר <span class="m">y = 2x + 3</span>.<br>הוא פוגש את ציר y ב־3 (הכניסה למונית),<br>ועולה 2 בכל צעד ימינה.`:taxiK===0?'כל עמודה בטבלה היא נקודה על הגרף: <b>x</b> = קילומטרים, <b>y</b> = מחיר. <br>ב־0 ק"מ כבר משלמים 3 ₪.':`בכל קילומטר המחיר עולה ב־<b class="cr">2 ₪</b>. ${taxiK>=3?'הנקודות מסתדרות בשורה… 🤔':''}`;
+  $('#taxiAdd').disabled=taxiK>=4;
+}
+$('#taxiAdd').onclick=()=>{if(taxiK<4)taxiK++;drawTaxi()};
+$('#taxiLine').onclick=()=>{taxiK=4;taxiLn=true;drawTaxi()};
+$('#taxiReset').onclick=()=>{taxiK=0;taxiLn=false;drawTaxi()};
+
+/* ================= פרק 2: סוגי שיפוע ================= */
+(function(){
+  const K=[{m:1,b:0,t:'שיפוע חיובי ↗',d:'משמאל לימין הישר <b>עולה</b>',e:'y = x',c:'#1fb58f'},
+           {m:-1,b:1,t:'שיפוע שלילי ↘',d:'משמאל לימין הישר <b>יורד</b>',e:`y = ${MI}x + 1`,c:'#e0457b'},
+           {m:0,b:2,t:'שיפוע אפס →',d:'ישר <b>אופקי</b>, לא עולה ולא יורד',e:'y = 2',c:'#2f80ed'},
+           {vx:2,t:'ישר אנכי ↕',d:'<b>אין</b> לו שיפוע (מחלקים ב־0)',e:'x = 2',c:'#8a8aa8'}];
+  $('#kinds').innerHTML=K.map(k=>`<div class="kind">${plane({xmin:-5,xmax:5,ymin:-5,ymax:5,W:220,H:220,nums:false,lines:[k.vx!=null?{vx:k.vx,c:k.c}:{m:k.m,b:k.b,c:k.c}]})}<b style="color:${k.c}">${k.t}</b><span class="m">${k.e}</span><small>${k.d}</small></div>`).join('');
+  const t1=slopeTri(2/3,-3,-3),t2=slopeTri(2/3,0,-1);
+  $('#fracG').innerHTML=plane({xmin:-6,xmax:6,ymin:-6,ymax:6,lines:[{m:2/3,b:-1}],segs:[...t1.segs,...t2.segs],labels:[...t1.labels,...t2.labels],pts:[{x:-3,y:-3},{x:0,y:-1},{x:3,y:1}]});
+  $('#interG').innerHTML=plane({xmin:-6,xmax:6,ymin:-6,ymax:6,lines:[{m:2,b:-4}],pts:[{x:0,y:-4,c:'#7c4dff',r:8},{x:2,y:0,c:'#2f80ed',r:8}],labels:[{x:0,y:-4,dx:-12,dy:5,a:'end',t:'(0, −4)',c:'#7c4dff'},{x:2,y:0,dx:10,dy:-10,a:'start',t:'(2, 0)',c:'#2f80ed'},{x:3.6,y:4.4,t:'y = 2x − 4',c:'#2f80ed'}]});
+  const t3=slopeTri(1.5,0,-1);
+  $('#readG').innerHTML=plane({xmin:-6,xmax:6,ymin:-6,ymax:6,lines:[{m:1.5,b:-1}],segs:t3.segs,labels:t3.labels,pts:[{x:0,y:-1,c:'#7c4dff',r:8},{x:2,y:2}]});
+  $('#parG').innerHTML=plane({xmin:-6,xmax:6,ymin:-6,ymax:6,lines:[{m:2,b:3,c:'#2f80ed'},{m:2,b:0,c:'#e0457b'},{m:2,b:-4,c:'#1fb58f'}],pts:[{x:0,y:3,c:'#2f80ed'},{x:0,y:0,c:'#e0457b'},{x:0,y:-4,c:'#1fb58f'}]});
+})();
+
+/* ================= פרק 3: מדידת שיפוע ================= */
+let MA=null,MB=null;
+function drawMeas(){
+  const pts=[],segs=[],labels=[],lines=[];
+  if(MA){pts.push({x:MA.x,y:MA.y,c:'#7c4dff'});labels.push({x:MA.x,y:MA.y,dy:-13,t:'A',c:'#7c4dff'})}
+  if(MB){pts.push({x:MB.x,y:MB.y,c:'#ff7a59'});labels.push({x:MB.x,y:MB.y,dy:-13,t:'B',c:'#ff7a59'});
+    if(MA.x!==MB.x){const m=(MB.y-MA.y)/(MB.x-MA.x);lines.push({m,b:MA.y-m*MA.x,w:3,op:.7})}else lines.push({vx:MA.x,w:3,op:.7});
+    segs.push({x1:MA.x,y1:MA.y,x2:MB.x,y2:MA.y,c:'#1fb58f',arrow:MA.x!==MB.x},{x1:MB.x,y1:MA.y,x2:MB.x,y2:MB.y,c:'#e0457b',arrow:MA.y!==MB.y});}
+  $('#measG').innerHTML=plane({xmin:-8,xmax:8,ymin:-8,ymax:8,cls:'click',id:'measSvg',lines,segs,pts,labels,aria:'לחצו על שתי נקודות'});
+  $('#measSvg').addEventListener('click',e=>{const p=toMath(e.currentTarget,e),q={x:Math.round(p.x),y:Math.round(p.y)};if(Math.abs(q.x)>7||Math.abs(q.y)>7)return;
+    if(!MA||MB){MA=q;MB=null}else{if(q.x===MA.x&&q.y===MA.y)return;MB=q}drawMeas()});
+  const o=$('#measOut');
+  if(!MA)o.innerHTML='👆 לחצו על נקודה כלשהי ברשת.<br>היא תהיה נקודה <b>A</b>.';
+  else if(!MB)o.innerHTML=`נקודה A = ${pt(MA.x,MA.y)}<br>👆 עכשיו לחצו על נקודה שנייה, <b>B</b>.`;
+  else{const dy=MB.y-MA.y,dx=MB.x-MA.x;
+    const rows=[['m',`= ${fr('y₂ − y₁','x₂ − x₁')}`,'הנוסחה'],['',`= ${fr(`<span class="cr">${sn(MB.y)} ${MI} ${par(MA.y)}</span>`,`<span class="cg">${sn(MB.x)} ${MI} ${par(MA.x)}</span>`)}`,'מציבים'],['',`= ${fr(sn(dy),sn(dx))}`,'מחשבים']];
+    if(dx&&(toF(dy/dx).d!==Math.abs(dx)||dx<0))rows.push(['',`= ${num(dy/dx)}`,'מצמצמים']);
+    if(dx)rows[rows.length-1][2]+=' ⬅ התוצאה';
+    let s=`נקודה A ${M('(x₁, y₁)')} = ${pt(MA.x,MA.y)}<br>נקודה B ${M('(x₂, y₂)')} = ${pt(MB.x,MB.y)}<br>`+calc(dx?rows:rows.slice(0,2),1);
+    s+= dx===0?'<br>😱 למטה יוצא 0, ואסור לחלק ב־0!<br>זה <b>ישר עומד</b>, ואין לו שיפוע.':dy===0?'<br>השיפוע 0: ישר <b>שוכב</b>.':dy/dx>0?'<br>שיפוע <b>חיובי</b>: הישר עולה ↗':'<br>שיפוע <b>שלילי</b>: הישר יורד ↘';
+    s+='<br><span class="say">לחיצה נוספת מתחילה מדידה חדשה.</span>';o.innerHTML=s}
+}
+$('#measReset').onclick=()=>{MA=MB=null;drawMeas()};
+
+/* ================= פרק 5: ציור צעד אחר צעד ================= */
+const DRAWS=[{m:2,b:1},{m:-1,b:3},{m:.5,b:-2},{m:-2/3,b:4},{m:3,b:-4},{m:-1.5,b:0}];
+let DI=0,DS=0;
+function drawStep(){
+  const {m,b}=DRAWS[DI],f=toF(m),run=f.d,rise=f.n,pts=[],segs=[],labels=[],lines=[];
+  $('#drawSel').innerHTML=DRAWS.map((d,i)=>`<button class="${i===DI?'on':''}" data-draw="${i}">${M(eqRaw(d.m,d.b))}</button>`).join('');
+  const msgs=[
+    `נצייר את ${eq(m,b)}. קודם מזהים: <span class="cr">m = ${num(m)}</span>, <span class="cb">b = ${num(b)}</span>.${f.d===1?` <span class="say">(שיפוע ${num(m)} זה ${M(fr(sn(rise),1))}.)</span>`:''}`,
+    `<b>שלב 1:</b> מסמנים את <span class="cb">b = ${num(b)}</span> על ציר y, בנקודה ${pt(0,b)}.`,
+    `<b>שלב 2:</b> הולכים <b class="cg">${run} ${run===1?'צעד':'צעדים'} ימינה</b> (המכנה של השיפוע).`,
+    `<b>שלב 3:</b> ${rise>0?'עולים':'יורדים'} <b class="cr">${Math.abs(rise)} ${rise>0?'למעלה':'למטה'}</b> (המונה${rise<0?', והוא שלילי':''}). הגענו ל־${pt(run,b+rise)}!`,
+    `<b>שלב 4:</b> עוד מדרגה אחת לאותו כיוון, ואפשר גם מדרגה אחורה (שמאלה ו${rise>0?'למטה':'למעלה'}).`,
+    `<b>שלב 5:</b> מעבירים קו ישר דרך כל הנקודות. ✅ זה הגרף של ${eq(m,b)}!`];
+  if(DS>=1)pts.push({x:0,y:b,c:'#7c4dff',r:8});
+  if(DS>=2){segs.push({x1:0,y1:b,x2:run,y2:b,c:'#1fb58f',arrow:1})}
+  if(DS>=3){segs.push({x1:run,y1:b,x2:run,y2:b+rise,c:'#e0457b',arrow:1});pts.push({x:run,y:b+rise})}
+  if(DS>=4){const t=slopeTri(m,run,b+rise),t0=slopeTri(m,-run,b-rise);segs.push(...t.segs,...t0.segs.map(s=>({...s,dash:1})));pts.push({x:2*run,y:b+2*rise},{x:-run,y:b-rise})}
+  if(DS>=5)lines.push({m,b});
+  if(DS===2)labels.push({x:run/2,y:b,dy:rise>=0?20:-9,t:run+' →',c:'#1fb58f'});
+  if(DS===3)labels.push({x:run,y:b+rise/2,dx:8,dy:5,a:'start',t:(rise>0?'↑ ':'↓ ')+Math.abs(rise),c:'#e0457b'});
+  $('#drawG').innerHTML=plane({xmin:-8,xmax:8,ymin:-8,ymax:8,lines,segs,pts,labels});
+  $('#drawMsg').innerHTML=msgs[DS];
+  $('#drawNext').disabled=DS>=5;
+  const xs=[-run,0,run,2*run];
+  $('#drawT').innerHTML=DS>=4?`<tr><th>x</th>${xs.map(x=>`<td>${sn(x)}</td>`).join('')}</tr><tr><th>y</th>${xs.map(x=>`<td>${num(m*x+b)}</td>`).join('')}</tr>`:'';
+}
+$('#drawNext').onclick=()=>{if(DS<5)DS++;drawStep()};
+$('#drawReset').onclick=()=>{DS=0;drawStep()};
+$('#drawSel').addEventListener('click',e=>{const b=e.target.closest('[data-draw]');if(b){DI=+b.dataset.draw;DS=0;drawStep()}});
+
+/* ================= מעבדה ================= */
+let pins=[],chal=null,chalWins=0;
+const PINC=['#a0a8c8','#f2a7c3','#9bdcc4','#c7b4f5','#ffd08a'];
+function drawLab(){
+  const m=+$('#mR').value,b=+$('#bR').value,pts=[],segs=[],labels=[];
+  $('#mO').innerHTML=num(m);$('#bO').innerHTML=num(b);
+  $('#labEq').innerHTML=eq(m,b);
+  const lines=pins.map((p,i)=>({m:p.m,b:p.b,c:PINC[i%PINC.length],w:3,dash:1}));lines.push({m,b,w:5});
+  if($('#triC').checked&&m!==0){const fm=toF(m),k=Math.max(1,Math.ceil(2/fm.d)),t=slopeTri(m,0,b,k);segs.push(...t.segs);labels.push(...t.labels)}
+  const xi=m!==0?-b/m:null;
+  if($('#intC').checked){pts.push({x:0,y:b,c:'#7c4dff',r:8});if(xi!==null&&Math.abs(xi)<=10)pts.push({x:xi,y:0,c:'#2f80ed',r:8})}
+  if(chal)chal.p.forEach(p=>pts.push({x:p.x,y:p.y,star:1}));
+  $('#labG').innerHTML=plane({lines,segs,pts,labels,aria:'גרף המעבדה'});
+  const f=toF(m),dir=m>0?'<b>עולה</b> ↗':m<0?'<b>יורד</b> ↘':'<b>אופקי</b> →';
+  $('#labInfo').innerHTML=`<div>הישר ${dir}${m!==0?` · על כל ${f.d===1?'צעד':f.d+' צעדים'} ימינה הוא ${m>0?'עולה':'יורד'} <b class="cr">${Math.abs(f.n)}</b>`:''}</div>
+  <div>חיתוך עם ציר y: <span class="cb">${pt(0,b)}</span></div>
+  <div>חיתוך עם ציר x: ${m!==0?`<span class="cl">${pt(xi,0)}</span>`:b===0?'הישר <b>הוא</b> ציר x!':'אין (ישר אופקי שלא על הציר)'}</div>
+  <table class="t" style="font-size:.95rem;margin:6px auto 0"><tr><th>x</th>${[-2,-1,0,1,2].map(x=>`<td>${sn(x)}</td>`).join('')}</tr><tr><th>y</th>${[-2,-1,0,1,2].map(x=>`<td>${num(m*x+b)}</td>`).join('')}</tr></table>`;
+  if(chal){const ok=chal.p.every(p=>close(m*p.x+b,p.y));const c=$('#chal');
+    if(ok&&!chal.done){chal.done=1;chalWins++;confetti(18)}
+    c.classList.toggle('win',ok);
+    $('#chalMsg').innerHTML=ok?`🎉 <b>פגיעה!</b> הישר ${eq(m,b)} עובר דרך ${pt(chal.p[0].x,chal.p[0].y)} ו־${pt(chal.p[1].x,chal.p[1].y)}. ניצחונות: ${chalWins} ⭐`:`הכוכבים ב־${pt(chal.p[0].x,chal.p[0].y)} ו־${pt(chal.p[1].x,chal.p[1].y)}. <span class="say">רמז: חשבו קודם את השיפוע בין הכוכבים.</span>`}
+}
+function newChal(){
+  const MS=[-3,-2,-1.5,-1,-.75,-.5,-.25,.25,.5,.75,1,1.5,2,3];
+  for(let t=0;t<200;t++){const m=pick(MS),b=rnd(-6,6),f=toF(m),c=[];
+    for(let x=-9;x<=9;x++)if(x%f.d===0){const y=m*x+b;if(Math.abs(y)<=9&&x!==0)c.push({x,y})}
+    if(c.length<2)continue;const p1=pick(c),far=c.filter(p=>Math.abs(p.x-p1.x)>=3);if(!far.length)continue;
+    const cur=+$('#mR').value,cb=+$('#bR').value;if(close(cur,m)&&cb===b)continue;
+    chal={p:[p1,pick(far)],done:0};break}
+  $('#chal').classList.remove('win');drawLab();
+}
+['mR','bR','triC','intC'].forEach(id=>$('#'+id).addEventListener('input',drawLab));
+$('#pinB').onclick=()=>{pins.push({m:+$('#mR').value,b:+$('#bR').value});if(pins.length>5)pins.shift();drawLab()};
+$('#clrB').onclick=()=>{pins=[];drawLab()};
+$('#chalB').onclick=newChal;
+$('#chalOff').onclick=()=>{chal=null;$('#chal').classList.remove('win');$('#chalMsg').innerHTML='';drawLab()};
+
+/* ================= בוחן ================= */
+const store={get(){try{return JSON.parse(localStorage.getItem('straightline1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('straightline1',JSON.stringify(o))}catch(e){}}};
+let progress=store.get();
+const starsStr=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
+function updateStars(){$('#starCount').textContent=progress.best!=null?`⭐ שיא בבוחן: ${progress.best}%`:'⭐ עוד לא נבחנתם'}
+const SL=[1,2,3,4,-1,-2,-3,-4,.5,-.5,1.5,-1.5,1/3,-1/3,2/3,-2/3];
+const SLI=[1,2,3,4,-1,-2,-3,-4];
+const nz=()=>{let b;do b=rnd(-6,6);while(!b);return b};
+function mcq(q,right,wrongs,explain){const seen=new Set([right]),w=[];wrongs.forEach(x=>{if(!seen.has(x)){seen.add(x);w.push(x)}});return{kind:'mc',q,opts:shuffle([{t:right,ok:1},...w.slice(0,3).map(t=>({t}))]),explain}}
+const numq=(q,ans,explain)=>({kind:'num',q,ans,explain});
+const miniG=(m,b,o={})=>plane({xmin:-7,xmax:7,ymin:-7,ymax:7,W:300,H:300,lines:[{m,b}],...o});
+const GENS=[
+ // 1. שיפוע ממשוואה
+ ()=>{const m=pick(SL),b=nz(),rev=Math.random()<.4;
+   const e=rev?M(`y = ${num(b)} ${m<0?MI:'+'} ${mx(Math.abs(m))}`):eq(m,b);
+   return numq(`מהו השיפוע של הישר ${e}?`,m,`השיפוע הוא המספר <b>שמוכפל ב־x</b>${rev?' (גם כשהוא כתוב בסוף!)':''}: ${M('m = '+num(m))}.`)},
+ // 2. חיתוך עם ציר y
+ ()=>{const m=pick(SLI),b=nz();return mcq(`באיזו נקודה חותך הישר ${eq(m,b)} את ציר y?`,pt(0,b),[pt(b,0),pt(0,m),pt(m,0),pt(0,-b),pt(-b,0),pt(0,b+m)],`על ציר y תמיד ${M('x = 0')}. מציבים:`+calc([['y','= '+mx(m)+sgn(b),'המשוואה'],['y',`= ${num(m)}·0${sgn(b)}`,'מציבים x = 0'],['',`= ${num(b)}`,'התוצאה']],1)+`הנקודה ${pt(0,b)}.<br><span class="say">קיצור דרך: זה תמיד ה־b!</span>`)},
+ // 3. שיפוע משתי נקודות
+ ()=>{const m=pick(SL),f=toF(m),k=rnd(1,f.d===1?3:2),dx=f.d*k*(Math.random()<.3?-1:1),x1=rnd(-5,3),y1=rnd(-5,5),x2=x1+dx,y2=y1+m*dx;
+   const rows=[['m',`= ${fr('y₂ − y₁','x₂ − x₁')}`,'הנוסחה'],['',`= ${fr(`${sn(y2)} ${MI} ${par(y1)}`,`${sn(x2)} ${MI} ${par(x1)}`)}`,'מציבים'],['',`= ${fr(sn(y2-y1),sn(x2-x1))}`,'מחשבים']];if(!(f.d===Math.abs(x2-x1)&&x2>x1))rows.push(['',`= ${num(m)}`,'מצמצמים']);rows[rows.length-1][2]+=' ⬅ התוצאה';
+   return numq(`מהו השיפוע של הישר העובר דרך הנקודות ${pt(x1,y1)} ו־${pt(x2,y2)}?`,m,`<b>מי זה מי?</b><br>${M(`(x₁, y₁) = (${sn(x1)}, ${sn(y1)})`)}<br>${M(`(x₂, y₂) = (${sn(x2)}, ${num(y2)})`)}`+calc(rows,1))},
+ // 4. שיפוע מגרף
+ ()=>{const m=pick(SL.filter(v=>Math.abs(v)<=3)),f=toF(m),b=rnd(-3,3),x1=-f.d,x2=f.d,p=[{x:x1,y:m*x1+b},{x:x2,y:m*x2+b}];
+   return numq(`מהו השיפוע של הישר בגרף?<br>${miniG(m,b,{pts:p})}`,m,`הנקודות המסומנות: ${pt(p[0].x,p[0].y)} ו־${pt(p[1].x,p[1].y)}.<br>משמאל לימין: הולכים <b class="cg">${2*f.d} ימינה</b> ו${m>0?'עולים':'יורדים'} <b class="cr">${Math.abs(2*f.n)}</b>.`+calc([['m',`= ${fr('כמה עלינו','כמה הלכנו')}`,'הרעיון'],['',`= ${fr(sn(2*f.n),2*f.d)}`,'מציבים'],['',`= ${num(m)}`,'התוצאה']],1))},
+ // 5. משוואה מגרף
+ ()=>{const m=pick([1,2,3,-1,-2,-3,.5,-.5]),b=nz();
+   return mcq(`איזו משוואה מתאימה לישר בגרף?<br>${miniG(m,b,{pts:[{x:0,y:b,c:'#7c4dff'}]})}`,eq(m,b),[eq(-m,b),eq(m,-b),eq(-m,-b),eq(b,m)],`חיתוך עם ציר y ב־${pt(0,b)}, אז ${M('b = '+num(b))}. הישר ${m>0?'עולה':'יורד'} משמאל לימין, והשיפוע ${num(m)}. לכן ${eq(m,b)}.`)},
+ // 6. נקודה על ישר
+ ()=>{const m=pick(SLI.filter(v=>Math.abs(v)<=3)),b=rnd(-5,5),x=rnd(-3,4),on=Math.random()<.5,y=m*x+b+(on?0:pick([-2,-1,1,2]));
+   return mcq(`האם הנקודה ${pt(x,y)} נמצאת על הישר ${eq(m,b)}?`,on?'כן ✔️':'לא ✖️',[on?'לא ✖️':'כן ✔️'],calc([['y','= '+mx(m)+(b?sgn(b):''),'המשוואה'],['y',`= ${num(m)}·${par(x)}${b?sgn(b):''}`,'מציבים x = '+sn(x)],['',`= ${num(m*x+b)}`,'התוצאה']],1)+(on?'יצא בדיוק ה־y של הנקודה, ולכן היא <b>על</b> הישר ✔️':`יצא ${num(m*x+b)} ולא ${num(y)}, ולכן היא <b>לא</b> על הישר.`))},
+ // 7. מקבילים
+ ()=>{const m=pick(SL),b=nz();let b2;do b2=rnd(-6,6);while(b2===b);const o=pick(SLI.filter(v=>!close(v,m)&&!close(v,-m)));
+   return mcq(`איזה ישר <b>מקביל</b> לישר ${eq(m,b)}?`,eq(m,b2),[eq(-m,b),eq(o,b),eq(b,b2),eq(-m,b2)],`ישרים מקבילים הם בעלי <b>אותו שיפוע</b>. השיפוע כאן ${num(m)}, ולכן ${eq(m,b2)}.`)},
+ // 8. עולה/יורד/קבוע
+ ()=>{const m=pick([...SL,0,0]),b=nz(),ans=m>0?'עולה ↗':m<0?'יורד ↘':'אופקי (קבוע) →';
+   return mcq(`הישר ${eq(m,b)} הוא ישר:`,ans,['עולה ↗','יורד ↘','אופקי (קבוע) →'],m===0?'אין x במשוואה, כלומר השיפוע 0 והישר אופקי.':`השיפוע ${num(m)} ${m>0?'חיובי, ולכן הישר עולה':'שלילי, ולכן הישר יורד'} (משמאל לימין).`)},
+ // 9. חיתוך עם ציר x
+ ()=>{const m=pick(SLI),xi=rnd(-5,5)||2,b=-m*xi;
+   return numq(`באיזו נקודה חותך הישר ${eq(m,b)} את ציר x?<br><span class="say" style="font-size:1rem">כתבו רק את ערך ה־x של הנקודה.</span>`,xi,`על ציר x תמיד ${M('y = 0')}. מציבים ופותרים:`+calc([['0','= '+eqRaw(m,b).slice(4),'מציבים y = 0'],[num(-b),'= '+mx(m),b>0?`מחסירים ${b} משני הצדדים`:`מוסיפים ${-b} לשני הצדדים`],[num(xi),'= x',`מחלקים ב־${sn(m)}`]],1)+`הנקודה ${pt(xi,0)}.`)},
+ // 10. משוואה משיפוע ונקודה
+ ()=>{let m,x0,y0,b;do{m=pick(SLI);x0=rnd(-3,3)||1;y0=rnd(-5,5);b=y0-m*x0}while(Math.abs(b)>9);
+   return mcq(`מהי משוואת הישר ששיפועו ${M(num(m))} ועובר דרך הנקודה ${pt(x0,y0)}?`,eq(m,b),[eq(m,y0),eq(m,y0+m*x0),eq(-m,b),eq(x0,y0)],calc([['y','= '+mx(m)+' + b','מציבים m = '+sn(m)],[sn(y0),`= ${num(m)}·${par(x0)} + b`,`מציבים x = ${sn(x0)}, y = ${sn(y0)}`],[sn(y0),`= ${sn(m*x0)} + b`,'מחשבים'],[sn(b),'= b',m*x0>0?`מחסירים ${m*x0} משני הצדדים`:m*x0<0?`מוסיפים ${-m*x0} לשני הצדדים`:'כבר יש!']],1)+`לכן ${eq(m,b)}.`)},
+ // 11. ערך y עבור x
+ ()=>{const m=pick([1,2,3,-1,-2,-3,.5,-.5]),x=(m%1?2:1)*rnd(-3,4),b=rnd(-6,6);
+   return numq(`נתון הישר ${eq(m,b)}. מהו y כאשר ${M('x = '+sn(x))}?`,m*x+b,calc([['y','= '+mx(m)+(b?sgn(b):''),'המשוואה'],['y',`= ${num(m)}·${par(x)}${b?sgn(b):''}`,'מציבים x = '+sn(x)],['',`= ${num(m*x+b)}`,'התוצאה']],1))},
+ // 12. איזה גרף מתאים
+ ()=>{const m=pick([1,2,-1,-2,.5,-.5,3,-3]),b=pick([-4,-3,-2,2,3,4]);const opt=(mm,bb)=>miniG(mm,bb,{W:200,H:200,nums:false});
+   const q=mcq(`איזה גרף מתאים לישר ${eq(m,b)}?`,opt(m,b),[opt(-m,b),opt(m,-b),opt(-m,-b)],`${M('b = '+num(b))} ולכן הישר חותך את ציר y ${b>0?'מעל':'מתחת ל'}ראשית. השיפוע ${num(m)} ${m>0?'חיובי ולכן הישר עולה':'שלילי ולכן הישר יורד'} משמאל לימין.`);q.wide=1;return q},
+ // 13. הכי תלול
+ ()=>{const ms=shuffle([[4,1,.5,-2],[-3,2,1,.5],[.5,-1,2,-1/3],[1,-4,3,2/3]][rnd(0,3)].map(m=>({m,b:rnd(-5,5)}))),top=ms.reduce((a,c)=>Math.abs(c.m)>Math.abs(a.m)?c:a);
+   return mcq('איזה מהישרים הבאים הוא <b>הכי תלול</b>?',eq(top.m,top.b),ms.filter(x=>x!==top).map(x=>eq(x.m,x.b)),`התלילות נקבעת לפי גודל השיפוע <b>בלי הסימן</b>. הגדול ביותר כאן הוא ${num(Math.abs(top.m))}${top.m<0?' (השיפוע שלילי, אבל הישר עדיין הכי תלול, פשוט יורד)':''}.`)},
+];
+let Q=null;
+function startQuiz(){const g=shuffle(GENS.map((_,i)=>i)).slice(0,10);Q={qs:g.map(i=>GENS[i]()),i:0,score:0,locked:false};renderQ()}
+function quizIntro(){
+  $('#quizBox').innerHTML=`<div class="cta"><p>10 שאלות מכל הנושאים: שיפוע, נקודות חיתוך, גרפים ומשוואות. בכל סיבוב השאלות חדשות!</p>
+  ${progress.best!=null?`<p class="say">השיא שלכם: ${progress.best}% ${starsStr(progress.stars||0)}</p>`:''}
+  <button class="btn" data-quiz style="font-size:1.3rem;padding:14px 34px">🎯 מתחילים!</button></div>`;
+}
+function parseAns(s){s=s.replace(/[−–]/g,'-').replace(/\s/g,'').replace(',','.');if(!s)return NaN;
+  const m=s.match(/^(-?)(\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m){const v=(m[1]?-1:1)*parseFloat(m[2])/parseFloat(m[3]);return isFinite(v)?v:NaN}
+  return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+function renderQ(){
+  const q=Q.qs[Q.i];Q.locked=false;
+  const body=q.kind==='mc'?`<div class="opts"${q.wide?' style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"':''}>${q.opts.map((o,k)=>`<button class="opt" data-opt="${k}">${q.wide?`<b>${'אבגד'[k]}</b>`:''}${o.t}</button>`).join('')}</div>`
+   :`<div class="numrow"><input id="ans" class="ans" autocomplete="off" placeholder="?" aria-label="תשובה"><button class="btn" id="chk">בדיקה ✓</button></div><div class="hint">שבר כותבים כך: <span class="m">2/3</span> או <span class="m">-1/2</span></div>`;
+  $('#quizBox').innerHTML=`<div class="qtop"><span>📈 בוחן הקו הישר</span><span>שאלה ${Q.i+1} מתוך ${Q.qs.length}</span></div>
+  <div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <div class="qtext">${q.q}</div>${body}<div id="fb"></div>`;
+  if(q.kind==='num'){const a=$('#ans');a.focus({preventScroll:true});a.addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()});$('#chk').onclick=checkNum}
+  $('#quiz').scrollIntoView({block:'start'});
+}
+const praise=['מעולה! 🌟','בול! 🎯','כל הכבוד! 👏','גאונה! 🧠','יפה מאוד! ✨','אלופה! 🏅'],oops=['כמעט! 💪','לא נורא, לומדים מזה 🌱','אופס! בואו נבין למה 🔍'];
+function showFb(ok,extra){
+  const q=Q.qs[Q.i],last=Q.i===Q.qs.length-1;if(ok)Q.score++;
+  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${pick(ok?praise:oops)}</b>${extra||''}<div>${q.explain}</div><button class="btn" data-next>${last?'לסיכום 🏁':'לשאלה הבאה ⬅'}</button></div>`;
+  $('#fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function chooseOpt(k){if(Q.locked)return;Q.locked=true;const q=Q.qs[Q.i];
+  $$('.opt').forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('right');else if(i===k)b.classList.add('wrong')});showFb(!!q.opts[k].ok)}
+function checkNum(){if(Q.locked)return;const q=Q.qs[Q.i],inp=$('#ans'),v=parseAns(inp.value);
+  if(isNaN(v)){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');return}
+  Q.locked=true;inp.disabled=true;$('#chk').disabled=true;const ok=Math.abs(v-q.ans)<1e-6;
+  showFb(ok,ok?'':`<div>התשובה הנכונה: ${M(num(q.ans))}</div>`)}
+function confetti(n=36){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(['🎉','⭐','✨','🎊','📈']);s.style.left=rnd(0,96)+'vw';s.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+function finish(){
+  const n=Q.qs.length,pct=Math.round(Q.score/n*100),stars=pct>=90?3:pct>=70?2:pct>=40?1:0;
+  if(progress.best==null||pct>progress.best)progress.best=pct;progress.stars=Math.max(stars,progress.stars||0);store.set(progress);
+  const msg=['לא נורא! חזרו על הפרקים ונסו שוב, בטוח תצליחו 💪','התחלה טובה! עוד קצת תרגול במעבדה ותגיעו רחוק 🌱','יפה מאוד! כמעט שם! 🚀','מושלם! שליטה מלאה בקו הישר! 🏆'][stars];
+  $('#quizBox').innerHTML=`<div class="res"><div class="big">${starsStr(stars)}</div><h2>${Q.score} מתוך ${n} נכונות</h2><p>${msg}</p><p class="say">השיא שלכם: ${progress.best}%</p>
+  <div class="btns"><button class="btn" data-quiz>🔄 עוד סיבוב (שאלות חדשות!)</button><a class="btn alt" href="#lab" style="text-decoration:none">🧪 למעבדה</a><a class="btn alt" href="#s1" style="text-decoration:none">📖 חזרה לשיעור</a></div></div>`;
+  updateStars();if(stars>=2)confetti();$('#quiz').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-quiz]')){startQuiz();return}
+  const o=e.target.closest('[data-opt]');if(o){chooseOpt(+o.dataset.opt);return}
+  if(e.target.closest('[data-next]')){Q.i++;Q.i>=Q.qs.length?finish():renderQ()}
+});
+
+/* ================= מצב מצגת ================= */
+let slides=$$('.slide'),cur=0;
+function setPresent(on){
+  document.body.classList.toggle('present',on);
+  if(on){const i=slides.findIndex(s=>s.getBoundingClientRect().bottom>90);showSlide(i<0?0:i)}
+  else{slides.forEach(s=>s.classList.remove('on'));if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});slides[cur].scrollIntoView({block:'start'})}
+  $('#presBtn').textContent=on?'📜 מצב גלילה':'🎬 מצב מצגת';
+}
+function showSlide(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));$('#pCount').textContent=`${cur+1} / ${slides.length}`;$('#pPrev').disabled=cur===0;$('#pNext').disabled=cur===slides.length-1;window.scrollTo(0,0)}
+const isP=()=>document.body.classList.contains('present');
+function toggleFull(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})}
+$('#presBtn').onclick=()=>setPresent(!isP());
+$('#pPrev').onclick=()=>showSlide(cur-1);$('#pNext').onclick=()=>showSlide(cur+1);
+$('#pExit').onclick=()=>setPresent(false);$('#pFull').onclick=toggleFull;
+document.addEventListener('keydown',e=>{
+  if(!isP())return;const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();showSlide(cur+1)}
+  else if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();showSlide(cur-1)}
+  else if(e.key==='Home')showSlide(0);else if(e.key==='End')showSlide(slides.length-1);
+  else if(e.key==='Escape'&&!document.fullscreenElement)setPresent(false);
+  else if(e.key==='f'||e.key==='F'||e.key==='כ')toggleFull();
+});
+// קישורים פנימיים בזמן מצגת קופצים לשקף המתאים
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!isP())return;const t=document.querySelector(a.getAttribute('href'));const i=slides.indexOf(t);if(i>=0){e.preventDefault();showSlide(i)}});
+
+/* ================= רקע + הפעלה ================= */
+(function(){const sy=['y','x','m','b','=','+','−','↗','📈','½','(0,b)','Δ'],bg=$('#bg');for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=pick(sy);s.style.left=rnd(0,96)+'%';s.style.fontSize=rnd(28,80)+'px';s.style.animationDuration=rnd(22,45)+'s';s.style.animationDelay='-'+rnd(0,40)+'s';bg.appendChild(s)}})();
+$$('[data-c]').forEach(el=>{el.outerHTML=calc(JSON.parse(el.dataset.c))});drawPt();drawTaxi();drawMeas();drawStep();drawLab();quizIntro();updateStars();
+</script>
+</body>
+</html>
