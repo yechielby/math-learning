@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מסע המספרים – מתמטיקה לכיתה ד׳</title>
-<meta name="claude:search" content="אתר לימוד אינטראקטיבי בעברית במתמטיקה לכיתה ד׳. לכל נושא יש שיעור עם הדגמות שאפשר ללחוץ עליהן ומבחן עם שאלות חדשות בכל פעם: חזקות, כפל במאונך, מספרים ראשוניים, מספרים פריקים ובעיות מילוליות. צבעוני ומשחקי, עם כוכבים על ציונים.">
+<meta name="claude:search" content="אתר לימוד אינטראקטיבי בעברית במתמטיקה לכיתה ד׳. לכל נושא יש שיעור עם הדגמות שאפשר ללחוץ עליהן ומבחן עם שאלות חדשות בכל פעם: חזקות, כפל במאונך, מספרים ראשוניים, מספרים פריקים, בעיות מילוליות ואחוזים. צבעוני ומשחקי, עם כוכבים על ציונים.">
 <style>
 :root{--ink:#26264a;--soft:#6b6b8f}
 *{box-sizing:border-box}
@@ -132,6 +132,11 @@ table.paper2{direction:ltr;border-collapse:collapse;margin:10px auto;font:700 1.
 .res .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .conf{position:fixed;top:-40px;font-size:1.8rem;z-index:50;pointer-events:none;animation:fall 3.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.hgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;direction:ltr;margin:8px auto;background:#fff;padding:3px;border-radius:8px;box-shadow:0 0 0 2px #e3e3f5}
+.hgrid i{aspect-ratio:1;background:#eef0ff;border-radius:3px;display:block}
+.pcctl button{direction:ltr;unicode-bidi:isolate;width:auto;min-width:38px;padding:0 10px;border-radius:12px;font-size:1.05rem}
+.pcctl output{min-width:3.2ch}
+select.ans{background:#fff}
 @media (max-width:560px){body{font-size:17px}.pb{font-size:3.8rem}table.paper2{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -500,13 +505,86 @@ function initWord(){
   render();
 }
 
+/* ---------- אחוזים ---------- */
+const hgrid=(k,w=300,col='#e0457b')=>`<div class="hgrid" style="width:min(100%,${w}px)">${Array.from({length:100},(_,i)=>`<i${i<k?` style="background:${col}"`:''}></i>`).join('')}</div>`;
+const pctName={0:'כלום',10:'עשירית',20:'חמישית',25:'רבע',50:'חצי',75:'שלושה רבעים',100:'הכול — השלם'};
+const P_=v=>L(v+'%');
+function lessonPct(){return `
+<section class="sec"><h2>💯 מה זה אחוז?</h2>
+<p>מחלקים משהו ל־<b>100 חלקים שווים</b>. כל חלק כזה הוא <b>אחוז אחד</b>. הסימן של אחוז הוא <b>%</b>.</p>
+<div class="numrow" style="justify-content:center;gap:28px">${hgrid(30,220)}<div style="font-size:1.2rem">צבענו <b>30</b> משבצות מתוך <b>100</b><br>זה ${P_(30)}<br><span class="say">קוראים: "שלושים אחוז"</span></div></div>
+<ul class="check"><li>${P_(100)} — הכול, השלם.</li><li>${P_(50)} — חצי.</li><li>${P_(0)} — כלום.</li></ul>
+<div class="fun">🔋 אחוזים יש בכל מקום: סוללה בטלפון (${P_(80)}), הנחה בחנות (${P_(20)} הנחה), תחזית מזג האוויר (${P_(30)} סיכוי לגשם).</div></section>
+
+<section class="sec"><h2>🎨 לוח המאה</h2><p>שנו כמה משבצות צבועות, או בחרו אחוז מוכן:</p>
+<div class="chips" id="pcPre">${[10,25,50,75,100].map(v=>`<button class="btn sm alt" data-v="${v}">${v}%</button>`).join('')}</div>
+<div class="ctrls"><div class="ctrl pcctl" id="pcCtl"><button data-d="10">+10</button><button data-d="1">+1</button><output id="pcv" class="ltr">25%</output><button data-d="-1">−1</button><button data-d="-10">−10</button></div></div>
+<div id="pcOut"></div></section>
+
+<section class="sec"><h2>📋 אחוזים שכדאי להכיר</h2>
+<table class="t"><tr><th>אחוז</th><th>זה כמו...</th><th>איך מחשבים</th><th>דוגמה: מתוך 40</th></tr>
+<tr><td>${P_(100)}</td><td>הכול</td><td>לא משנים כלום</td><td>40</td></tr>
+<tr><td>${P_(50)}</td><td>חצי</td><td>מחלקים ב־2</td><td>${L('40 ÷ 2 = 20')}</td></tr>
+<tr><td>${P_(25)}</td><td>רבע</td><td>מחלקים ב־4</td><td>${L('40 ÷ 4 = 10')}</td></tr>
+<tr><td>${P_(75)}</td><td>שלושה רבעים</td><td>רבע, ואז כפול 3</td><td>${L('10 × 3 = 30')}</td></tr>
+<tr><td>${P_(10)}</td><td>עשירית</td><td>מחלקים ב־10</td><td>${L('40 ÷ 10 = 4')}</td></tr>
+<tr><td>${P_(20)}</td><td>חמישית</td><td>מחלקים ב־5</td><td>${L('40 ÷ 5 = 8')}</td></tr>
+<tr><td>${P_(1)}</td><td>חלק אחד ממאה</td><td>מחלקים ב־100</td><td>${L('400 ÷ 100 = 4')} <small>(מתוך 400)</small></td></tr></table>
+<div class="warn"><b>אחוז הוא תמיד "מתוך" משהו!</b> ${P_(50)} מ־10 זה 5, אבל ${P_(50)} מ־100 זה 50.</div>
+<div class="tip">💡 רוצים להבין יותר טוב חצי, רבע ועשירית? יש <a href="fractions.html">דף שברים</a> 🍕</div></section>
+
+<section class="sec"><h2>🧮 מחשבון האחוזים</h2>
+<div class="numrow"><select id="pcP" class="ans" style="width:120px">${[10,20,25,50,75,100,5,1].map(v=>`<option value="${v}"${v===25?' selected':''}>${v}%</option>`).join('')}</select><b>מתוך</b><input id="pcN" class="ans ltr" type="number" value="80" min="1" max="100000"><button class="btn" id="pcGo">חשבו</button></div>
+<div class="stepbox" id="pcRes"></div></section>
+
+<section class="sec"><h2>🛍️ אחוזים בחנות: הנחה</h2>
+<p>חולצה עולה <b>80 ₪</b>, ויש עליה <b>${P_(25)} הנחה</b>. כמה משלמים?</p>
+<ul class="check"><li><b>1. כמה ההנחה?</b> ${P_(25)} זה רבע: ${L('80 ÷ 4 = 20')} ₪.</li><li><b>2. כמה משלמים?</b> מורידים את ההנחה מהמחיר: ${L('80 − 20 = 60')} ₪.</li></ul>
+<div class="fun">🌟 <b>לחכמים:</b> אם יש ${P_(25)} הנחה, משלמים את מה שנשאר: ${L('100% − 25% = 75%')}. ו־${P_(75)} מ־80 זה בדיוק 60!</div></section>`}
+function pctSteps(p,n){
+  const R=n*p/100;
+  if(!Number.isInteger(R))return `<div class="warn">${P_(p)} מ־${fmt(n)} לא יוצא מספר שלם. נסו מספר עגול יותר, למשל 40, 80 או 200.</div>`;
+  let s;
+  if(p===100)s=`${P_(100)} זה הכול, אז התשובה היא המספר עצמו.`;
+  else if(p===50)s=`${P_(50)} זה חצי, אז מחלקים ב־2: ${L(`${fmt(n)} ÷ 2 = ${fmt(R)}`)}`;
+  else if(p===25)s=`${P_(25)} זה רבע, אז מחלקים ב־4: ${L(`${fmt(n)} ÷ 4 = ${fmt(R)}`)}`;
+  else if(p===75)s=`${P_(75)} זה שלושה רבעים. קודם רבע: ${L(`${fmt(n)} ÷ 4 = ${fmt(n/4)}`)}, ואז כפול 3: ${L(`${fmt(n/4)} × 3 = ${fmt(R)}`)}`;
+  else if(p===10)s=`${P_(10)} זה עשירית, אז מחלקים ב־10: ${L(`${fmt(n)} ÷ 10 = ${fmt(R)}`)}`;
+  else if(p===20)s=`${P_(20)} זה חמישית, אז מחלקים ב־5: ${L(`${fmt(n)} ÷ 5 = ${fmt(R)}`)}`;
+  else if(p===5)s=`${P_(5)} זה חצי מ־${P_(10)}. קודם ${P_(10)}: ${L(`${fmt(n)} ÷ 10 = ${fmt(n/10)}`)}, ואז חצי: ${L(`${fmt(n/10)} ÷ 2 = ${fmt(R)}`)}`;
+  else s=`${P_(1)} זה חלק אחד ממאה, אז מחלקים ב־100: ${L(`${fmt(n)} ÷ 100 = ${fmt(R)}`)}`;
+  return `<p>${s}</p><p style="font-size:1.3rem">${P_(p)} מתוך ${fmt(n)} הם <b>${fmt(R)}</b> 🎉</p>`;
+}
+function initPct(){
+  let v=25;
+  const render=()=>{$('#pcv').textContent=v+'%';
+    $('#pcOut').innerHTML=`${hgrid(v,320)}<p style="text-align:center">צבועות <b>${v}</b> משבצות מתוך 100, כלומר ${P_(v)}. לא צבועות: ${L(`100 − ${v} = ${100-v}`)}, כלומר ${P_(100-v)}.</p>${pctName[v]?`<div class="tip" style="text-align:center">${P_(v)} זה בדיוק <b>${pctName[v]}</b>!</div>`:''}`};
+  document.querySelectorAll('#pcCtl button').forEach(b=>b.onclick=()=>{v=Math.max(0,Math.min(100,v+Number(b.dataset.d)));render()});
+  document.querySelectorAll('#pcPre button').forEach(b=>b.onclick=()=>{v=Number(b.dataset.v);render()});
+  const go=()=>{const p=Number($('#pcP').value),n=parseInt($('#pcN').value,10);$('#pcRes').innerHTML=n>=1&&n<=100000?pctSteps(p,n):'הקלידו מספר שלם בין 1 ל־100,000.'};
+  $('#pcGo').onclick=go;$('#pcP').onchange=go;$('#pcN').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  render();go();
+}
+const genPct=[
+ ()=>{const k=rnd(1,19)*5;return num(`איזה אחוז מהלוח צבוע? (בלוח יש 100 משבצות, הקלידו מספר)${hgrid(k,200)}`,k,`בכל שורה 10 משבצות. צבועות ${k} משבצות מתוך 100, לכן ${P_(k)}.`)},
+ ()=>{const n=rnd(3,60)*2;return num(`כמה זה ${P_(50)} מ־${n}?`,n/2,`${P_(50)} זה חצי: ${L(`${n} ÷ 2 = ${n/2}`)}.`)},
+ ()=>{const n=rnd(2,40)*4;return num(`כמה זה ${P_(25)} מ־${n}?`,n/4,`${P_(25)} זה רבע: ${L(`${n} ÷ 4 = ${n/4}`)}.`)},
+ ()=>{const n=rnd(2,60)*10;return num(`כמה זה ${P_(10)} מ־${n}?`,n/10,`${P_(10)} זה עשירית: ${L(`${n} ÷ 10 = ${n/10}`)}.`)},
+ ()=>{const n=rnd(2,25)*4;return num(`כמה זה ${P_(75)} מ־${n}?`,n*3/4,`קודם רבע: ${L(`${n} ÷ 4 = ${n/4}`)}, ואז שלושה רבעים: ${L(`${n/4} × 3 = ${n*3/4}`)}.`)},
+ ()=>{const[p,w]=pick([[50,'חצי'],[25,'רבע'],[10,'עשירית'],[75,'שלושה רבעים'],[100,'הכול (השלם)']]);return mc(`${P_(p)} זה כמו...`,w,['חצי','רבע','עשירית','שלושה רבעים','הכול (השלם)'].filter(x=>x!==w),`${P_(p)} זה ${p} חלקים מתוך 100, כלומר ${w}.`)},
+ ()=>{const[p,f]=pick([[50,2],[25,4],[10,10]]),price=f*rnd(p===10?2:4,p===10?25:30),off=price/f,item=pick(['חולצה','כדור','משחק','ספר','תיק']);return num(`${item} עולה ${price} ₪, ויש הנחה של ${P_(p)}. כמה צריך לשלם?`,price-off,`ההנחה היא ${P_(p)} מ־${price}: ${L(`${price} ÷ ${f} = ${off}`)} ₪. משלמים: ${L(`${price} − ${off} = ${price-off}`)} ₪.`)},
+ ()=>{const k=rnd(1,19)*5,b=Math.random()<.5;return num(b?`בבקבוק נשארו ${P_(k)} מהמים. כמה אחוזים מהמים כבר שתו? (הקלידו מספר)`:`הסוללה בטלפון טעונה ${P_(k)}. כמה אחוזים חסרים עד שהיא תהיה מלאה? (הקלידו מספר)`,100-k,`הכול זה ${P_(100)}: ${L(`100 − ${k} = ${100-k}`)}, כלומר ${P_(100-k)}.`)},
+ ()=>{const[t,part,p]=pick([[20,10,50],[20,5,25],[40,10,25],[40,20,50],[40,4,10],[30,3,10],[20,15,75],[40,30,75],[100,37,37]]);const w=pctName[p];return num(`בכיתה ${t} תלמידים, ו־${part} מהם בנות. איזה אחוז מהכיתה הם בנות? (הקלידו מספר)`,p,t===100?`${part} מתוך 100 זה בדיוק ${P_(p)}.`:`${part} מתוך ${t} זה ${w}, ו${w} זה ${P_(p)}.`)}
+];
+
 /* ---------- נושאים ---------- */
 const TOPICS=[
  {id:'pow',emoji:'⚡',title:'חזקות',sub:'דרך קצרה לכתוב כפל חוזר',color:'#7c4dff',lesson:lessonPow,init:initPow,gens:genPow},
  {id:'mul',emoji:'✖️',title:'כפל במאונך',sub:'מכפילים מספרים גדולים צעד אחר צעד',color:'#ff7a59',lesson:lessonMul,init:initMul,gens:genMul},
  {id:'prime',emoji:'💎',title:'מספרים ראשוניים',sub:'המספרים עם בדיוק שני מחלקים',color:'#1fb58f',lesson:lessonPrime,init:initPrime,gens:genPrime},
  {id:'comp',emoji:'🧩',title:'מספרים פריקים',sub:'מחלקים, פירוק לגורמים וסימני התחלקות',color:'#e69500',lesson:lessonComp,init:initComp,gens:genComp},
- {id:'word',emoji:'📖',title:'בעיות מילוליות',sub:'חיבור, חיסור, כפל וחילוק',color:'#2f80ed',lesson:lessonWord,init:initWord,gens:genWord}
+ {id:'word',emoji:'📖',title:'בעיות מילוליות',sub:'חיבור, חיסור, כפל וחילוק',color:'#2f80ed',lesson:lessonWord,init:initWord,gens:genWord},
+ {id:'pct',emoji:'💯',title:'אחוזים',sub:'חלק מתוך 100: חצי, רבע, עשירית והנחות',color:'#c2185b',lesson:lessonPct,init:initPct,gens:genPct}
 ];
 const T={};TOPICS.forEach(t=>T[t.id]=t);
 T.final={id:'final',emoji:'🏆',title:'האתגר הגדול',sub:'שאלות מכל הנושאים',color:'#e0457b'};
@@ -518,7 +596,7 @@ function updateStars(){const all=[...TOPICS.map(t=>t.id),'final'];const s=all.re
 function home(){
   app.innerHTML=`<section class="hero"><h1>🚀 <span>מסע המספרים</span></h1><p>בוחרים נושא, לומדים, ואז עושים מבחן ואוספים כוכבים!</p></section>
   <div class="grid">${TOPICS.map(t=>`<button class="tcard" style="--tc:${t.color}" data-go="${t.id}"><div class="em">${t.emoji}</div><h3>${t.title}</h3><p>${t.sub}</p><div class="st">${starsStr((progress[t.id]||{}).stars)}</div></button>`).join('')}
-  <button class="tcard final" style="--tc:#e0457b" data-quiz="final"><div class="em">🏆</div><h3>האתגר הגדול</h3><p>10 שאלות מכל הנושאים — מי יצליח לקבל 3 כוכבים?</p><div class="st">${starsStr((progress.final||{}).stars)}</div></button></div>`;
+  <button class="tcard final" style="--tc:#e0457b" data-quiz="final"><div class="em">🏆</div><h3>האתגר הגדול</h3><p>12 שאלות מכל הנושאים — מי יצליח לקבל 3 כוכבים?</p><div class="st">${starsStr((progress.final||{}).stars)}</div></button></div>`;
   updateStars();window.scrollTo(0,0);
 }
 function topic(id){

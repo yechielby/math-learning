@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עולם השברים – מה זה שבר וכל הפעולות</title>
+<meta name="claude:search" content="אתר לימוד אינטראקטיבי בעברית על שברים: מה זה שבר, מונה ומכנה, איך קוראים שבר, שבר מדומה ומספר מעורב, הרחבה וצמצום, השוואה, חיבור, חיסור, כפל וחילוק שברים. לכל נושא שיעור עם הדגמות ומבחן.">
+<style>
+:root{--ink:#26264a;--soft:#6b6b8f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Rubik,Heebo,Arial,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff3d6,#e3efff 55%,#f1e6ff);min-height:100vh;font-size:19px;line-height:1.65}
+button{font-family:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pw sup{font-size:.65em;vertical-align:super;font-weight:800;color:#e0457b}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg span{position:absolute;font-weight:900;opacity:.07;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(60,60,120,.12)}
+.logo{font-weight:900;font-size:1.25rem;background:none;border:0;cursor:pointer;color:#5b3fd1}
+.stars{font-weight:800;background:#fff3c4;border-radius:999px;padding:4px 14px;font-size:.95rem}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:16px 16px 80px}
+.hero{text-align:center;padding:26px 8px 6px}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);margin:0 0 6px;line-height:1.15}
+.hero h1 span{background:linear-gradient(90deg,#ff7a59,#a35cf0,#2f80ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);margin:0;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.tcard{--tc:#7c4dff;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(60,60,120,.12);border:3px solid transparent;cursor:pointer;transition:.2s;text-align:right;color:inherit;font-size:1rem}
+.tcard:hover,.tcard:focus-visible{transform:translateY(-6px) rotate(-.6deg);border-color:var(--tc);outline:0}
+.tcard .em{width:64px;height:64px;border-radius:20px;background:var(--tc);display:grid;place-items:center;font-size:2rem;margin-bottom:10px;color:#fff;font-weight:900}
+.tcard h3{margin:0;font-size:1.35rem}
+.tcard p{margin:4px 0 10px;color:var(--soft);font-size:.95rem}
+.tcard .st{font-size:1.2rem;letter-spacing:2px}
+.tcard.final{background:linear-gradient(135deg,#ffe3ec,#fff3c4)}
+.back{background:#fff;border:2px solid #d8d8f0;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700;color:var(--ink);margin:6px 0 10px}
+.thead{--tc:#7c4dff;text-align:center;background:var(--tc);color:#fff;border-radius:28px;padding:24px 16px;box-shadow:0 10px 28px rgba(0,0,0,.15)}
+.thead .big{font-size:3rem;line-height:1}
+.thead h1{margin:6px 0 2px;font-size:2.1rem}
+.thead p{margin:0 0 12px;opacity:.92}
+.btn{background:linear-gradient(180deg,#ffb23f,#ff8a1f);color:#fff;border:0;border-radius:16px;padding:10px 22px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #c96a0c;transition:.1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c96a0c}
+.btn.alt{background:linear-gradient(180deg,#7c9cff,#4c6fe8);box-shadow:0 4px 0 #2f48b0}
+.btn.sm{padding:5px 14px;font-size:.95rem;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.sec{background:#fff;border-radius:24px;padding:20px 22px;margin-top:18px;box-shadow:0 6px 20px rgba(60,60,120,.10)}
+.sec h2{margin:0 0 8px;font-size:1.45rem}
+.sec p{margin:.5em 0}
+.check{padding-right:22px}.check li{margin:6px 0}
+.eqbox{background:#f3efff;border:2px dashed #b9a6ff;border-radius:16px;padding:10px 16px;font-size:1.5rem;font-weight:800;text-align:center;margin:12px 0;display:block;direction:ltr}
+.say{color:var(--soft)}
+.tip,.warn,.fun{border-radius:16px;padding:10px 16px;margin:12px 0}
+.tip{background:#fff6cf;border-right:6px solid #ffc933}
+.warn{background:#ffe5e5;border-right:6px solid #ff5d5d}
+.fun{background:#e0f7ee;border-right:6px solid #1fb58f}
+.powdemo{display:flex;justify-content:center;align-items:flex-start;gap:2px;margin:10px 0}
+.pcol{display:flex;flex-direction:column;align-items:center}
+.pcol small{font-size:.9rem;color:#fff;background:#7c4dff;border-radius:8px;padding:0 8px}
+.pcol.up{margin-top:-6px}.pcol.up small{background:#e0457b}
+.pb{font-size:5rem;font-weight:900;line-height:1;color:#5b3fd1}
+.pe{font-size:3rem;font-weight:900;line-height:1;color:#e0457b}
+.ctrls{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0}
+.ctrl{display:flex;align-items:center;gap:10px;background:#f3efff;border-radius:16px;padding:8px 14px;font-weight:700}
+.ctrl button{width:38px;height:38px;border-radius:50%;border:0;background:#7c4dff;color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer}
+.ctrl output{font-size:1.8rem;font-weight:900;min-width:2ch;text-align:center;direction:ltr}
+.tok{display:inline-block;background:#ede7ff;border-radius:10px;padding:0 8px;margin:2px}
+.dots{display:grid;gap:4px;margin:8px auto;direction:ltr}
+.dots i{aspect-ratio:1;border-radius:50%;background:#7c4dff;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#eef3ff;border:2px solid #cfdcff;border-radius:12px;padding:2px 12px;font-weight:800;direction:ltr}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:.98rem}
+table.t th,table.t td{border:2px solid #e3e3f5;padding:6px 10px;text-align:center}
+table.t th{background:#f3efff}
+details.riddle{background:#fff0f7;border-radius:16px;padding:10px 16px;margin:12px 0}
+details.riddle summary{cursor:pointer;font-weight:800}
+table.paper2{direction:ltr;border-collapse:collapse;margin:10px auto;font:700 1.7rem/1.25 Consolas,"Courier New",monospace;background:#fffef2;border:2px solid #eadf9a;border-radius:14px;padding:8px 14px}
+.paper2 td{min-width:1.5em;height:1.5em;text-align:center;padding:0 3px}
+.paper2 td.ha{background:#ffe08a;border-radius:8px}.paper2 td.hb{background:#bfe0ff;border-radius:8px}.paper2 td.new{background:#d6f5e4;border-radius:8px}
+.paper2 td.ln{border-top:3px solid #333;height:0;padding:0}
+.paper2 td.cy{font-size:.62em;height:1.5em;color:#e0457b;vertical-align:bottom}
+.cy span{position:relative;display:inline-block;padding:0 4px}
+.cy.used span::after{content:'';position:absolute;left:-3px;right:-3px;top:48%;border-top:3px solid #e0457b;transform:rotate(-42deg)}
+.legend{font-size:.92rem;color:var(--soft);text-align:center}
+.stepbox{background:#eef6ff;border-radius:16px;padding:10px 16px;min-height:70px;margin:8px 0}
+.numrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ans{font:inherit;font-size:1.3rem;font-weight:800;border:3px solid #cfd2f5;border-radius:14px;padding:6px 12px;width:150px;text-align:center}
+.ans:focus{outline:0;border-color:#7c4dff}
+.tool{background:#f7f5ff;border-radius:18px;padding:12px 16px}
+.badge{display:inline-block;border-radius:999px;padding:3px 16px;font-weight:900;color:#fff}
+.bp{background:#1fb58f}.bc{background:#f5a623}.b1{background:#8a8aa8}
+.arrs{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.arr{text-align:center;min-width:90px}
+.arr .dots{width:min(100%,var(--w));gap:3px}
+.arr .dots i{background:#f5a623}
+.arr.p .dots i{background:#1fb58f}
+.sieve{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:ltr;margin:10px 0}
+.sieve button{border:0;border-radius:8px;padding:6px 0;font-weight:800;font-size:.95rem;background:#eef0ff;cursor:pointer;color:var(--ink);transition:.2s}
+.sieve .x1,.sieve .xp2,.sieve .xp3,.sieve .xp5,.sieve .xp7{text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}.sieve .x1{background:#ddd;color:#777}
+.sieve .xp2{background:#ffd3d3;color:#b44}.sieve .xp3{background:#ffe6b3;color:#a76b00}
+.sieve .xp5{background:#d3f0ff;color:#2a7aa3}.sieve .xp7{background:#e5d6ff;color:#6a3fc2}
+.sieve .prime{background:#1fb58f;color:#fff;transform:scale(1.06)}
+.kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kw div{border-radius:16px;padding:10px 14px}
+.kw b{font-size:1.15rem}
+.kw .a{background:#e0f7ee}.kw .s{background:#ffe5e5}.kw .m{background:#e8e3ff}.kw .d{background:#fff0cf}
+.kw ul{margin:4px 0 0;padding-right:20px;font-size:.95rem}
+.exTabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.exTabs button{border:2px solid #cfd2f5;background:#fff;border-radius:12px;padding:4px 14px;font-weight:700;cursor:pointer}
+.exTabs button.on{background:#2f80ed;color:#fff;border-color:#2f80ed}
+.cta{text-align:center;margin-top:26px}
+.cta .btn{font-size:1.3rem;padding:14px 34px}
+.qwrap{--tc:#7c4dff}
+.qtop{display:flex;justify-content:space-between;font-weight:800;margin:6px 4px}
+.bar{height:14px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 4px rgba(0,0,0,.15)}
+.bar i{display:block;height:100%;background:var(--tc);border-radius:99px;transition:width .4s}
+.qcard{background:#fff;border-radius:26px;padding:22px;margin-top:14px;box-shadow:0 8px 24px rgba(60,60,120,.13)}
+.qtext{font-size:1.35rem;font-weight:700;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.opt{background:#f4f2ff;border:3px solid #dcd6ff;border-radius:16px;padding:12px;font-size:1.2rem;font-weight:800;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover:not([disabled]){border-color:var(--tc);transform:translateY(-2px)}
+.opt.right{background:#c8f4df;border-color:#1fb58f}
+.opt.wrong{background:#ffd5d5;border-color:#ff5d5d}
+.fb{border-radius:18px;padding:12px 16px;margin-top:16px;animation:pop .25s}
+.fb.good{background:#e0f7ee}.fb.bad{background:#fff0e0}
+.fb b{font-size:1.2rem}
+.fb .btn{margin-top:10px}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{text-align:center;background:#fff;border-radius:28px;padding:30px 18px;box-shadow:0 8px 24px rgba(60,60,120,.13);margin-top:14px}
+.res .big{font-size:4rem;letter-spacing:6px}
+.res h2{font-size:2rem;margin:6px 0}
+.res .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.conf{position:fixed;top:-40px;font-size:1.8rem;z-index:50;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;direction:ltr;font-weight:800}
+.fr>span{display:block;padding:0 .22em;text-align:center}
+.fr>span:first-child{border-bottom:.12em solid currentColor}
+.mx{display:inline-flex;align-items:center;direction:ltr;font-weight:800;vertical-align:middle}
+.fin{gap:10px;background:linear-gradient(#26264a,#26264a) center/100% 3px no-repeat;padding:0}
+.fin>span:first-child{border:0}
+.fin input{font:inherit;font-size:1.3rem;font-weight:800;width:92px;text-align:center;border:3px solid #cfd2f5;border-radius:12px;padding:4px;background:#fff}
+.fin input:focus{outline:0;border-color:#7c4dff}
+.opsym{font-size:2rem;margin:0 6px}
+.pies{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin:8px 0}
+.fbars{display:flex;flex-direction:column;gap:6px;align-items:center;margin:8px 0}
+.fbar{display:flex;direction:ltr;height:32px;border:2px solid #555;border-radius:8px;overflow:hidden;background:#fff}
+.fbar i{flex:1;border-left:2px solid #555;display:block}.fbar i:first-child{border-left:0}
+.barrow{display:flex;align-items:center;gap:12px;justify-content:center;direction:ltr}
+.barrow .lab{min-width:2.2em;text-align:center;font-size:1.15rem}
+.barrow .fbars{flex:1;max-width:320px;margin:4px 0}
+.qpic{margin-top:10px}
+.agrid{display:grid;gap:2px;direction:ltr;width:min(100%,280px);margin:10px auto;background:#555;border:2px solid #555}
+.agrid i{aspect-ratio:1;display:block}
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr;margin:10px 0}
+.grp{border:3px dashed #cfd2f5;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;max-width:96px;justify-content:center}
+.grp i{width:16px;height:16px;border-radius:50%;background:#cfd2f5;display:block}
+.grp.on{border-color:#ff7a59;border-style:solid}.grp.on i{background:#ff7a59}
+.frdemo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;margin:10px 0}
+.frbig{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:14px;row-gap:4px}
+.frbig .num{font-size:3.6rem;font-weight:900;line-height:1;color:#ff7a59;text-align:center}
+.frbig .num.den{color:#2f80ed}
+.frbig .ln{border-top:6px solid #26264a;border-radius:3px}
+.lab2{border-radius:12px;padding:2px 12px;font-weight:700;font-size:.95rem;color:#fff;max-width:260px}
+.lab2.n{background:#ff7a59}.lab2.d{background:#2f80ed}
+.chips .btn .fr{font-size:.85em}
+.opt .fr{font-size:1em}
+.qtext .fr{font-size:1.05em}
+
+@media (max-width:560px){body{font-size:17px}.pb{font-size:3.8rem}table.paper2{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<header class="top"><button class="logo" data-go="home">🍕 עולם השברים</button><div style="display:flex;gap:10px;align-items:center"><a href="../index.html" style="color:#6b6b8f;text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap">🏠 כל הנושאים</a><div class="stars" id="starCount"></div></div></header>
+<main id="app" class="wrap"></main>
+
+<script>
+/* ---------- עזרים ---------- */
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>Number(n).toLocaleString('en-US');
+const L=s=>`<span class="ltr">${s}</span>`;
+const pw=(a,b)=>`<span class="ltr pw">${a}<sup>${b}</sup></span>`;
+const divisors=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d};
+const isPrime=n=>n>1&&divisors(n).length===2;
+const nextPrime=n=>{let k=n+1;while(!isPrime(k))k++;return k};
+const store={get(){try{return JSON.parse(localStorage.getItem('fractions1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('fractions1',JSON.stringify(o))}catch(e){}}};
+let progress=store.get();
+const starsStr=k=>'⭐'.repeat(k||0)+'☆'.repeat(3-(k||0));
+
+function mc(q,correct,wrongs,explain){
+  const seen=new Set([String(correct)]),w=[];
+  const okNum=x=>typeof x!=='number'||(Number.isInteger(x)&&x>0);
+  for(const x of wrongs){const k=String(x);if(!seen.has(k)&&okNum(x)){seen.add(k);w.push(x)}}
+  if(typeof correct==='number'){let t=0;while(w.length<3&&t++<80){const x=correct+rnd(-10,10);if(okNum(x)&&!seen.has(String(x))){seen.add(String(x));w.push(x)}}}
+  const opts=shuffle([correct,...w.slice(0,3)]).map(t=>({t,ok:String(t)===String(correct)}));
+  return{kind:'mc',q,opts,explain};
+}
+const num=(q,ans,explain)=>({kind:'num',q,ans,explain});
+function makeQuiz(gens,n=8){const out=[],seen=new Set();let g=[],tries=0;while(out.length<n&&tries++<300){if(!g.length)g=shuffle(gens);const q=g.pop()();if(seen.has(q.q))continue;seen.add(q.q);out.push(q)}return out}
+
+/* ---------- שברים: עזרים ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const red=(n,d)=>{const g=gcd(n,d);return[n/g,d/g]};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`;
+const fx=(n,d)=>d===1?`${n}`:fr(n,d);
+const fxs=x=>x[1]===1?L(x[0]):fr(x[0],x[1]);
+const mixOf=x=>{const w=Math.floor(x[0]/x[1]),r=x[0]%x[1];return r===0?L(w):w===0?fr(r,x[1]):mx(w,r,x[1])};
+function tailEq(n,d){const[a,b]=red(n,d);let s='';if(b!==d)s+=` = ${b===1?a:fr(a,b)}`;if(b!==1&&a>b)s+=` = ${mx(Math.floor(a/b),a%b,b)}`;return s}
+const DEN={2:['חצי','חצאים',0],3:['שליש','שלישים',0],4:['רבע','רבעים',0],5:['חמישית','חמישיות',1],6:['שישית','שישיות',1],7:['שביעית','שביעיות',1],8:['שמינית','שמיניות',1],9:['תשיעית','תשיעיות',1],10:['עשירית','עשיריות',1]};
+const NUM_M=['','אחד','שני','שלושה','ארבעה','חמישה','שישה','שבעה','שמונה','תשעה','עשרה'];
+const NUM_F=['','אחת','שתי','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר'];
+const NUM_C=['אפס','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת־עשרה','שתים־עשרה'];
+function frWords(n,d){const D=DEN[d];if(!D||n<1||n>10)return null;if(n===1)return D[0];return(D[2]?NUM_F:NUM_M)[n]+' '+D[1]}
+const chalki=(n,d)=>`${NUM_C[n]||n} חלקי ${NUM_C[d]||d}`;
+const people=[{n:'דני',m:1},{n:'נועה',m:0},{n:'יואב',m:1},{n:'מיכל',m:0},{n:'איתי',m:1},{n:'שירה',m:0},{n:'אורי',m:1},{n:'רותם',m:0}];
+const two=()=>{const a=pick(people);let b=pick(people);while(b===a)b=pick(people);return[a,b]};
+const ate=P=>P.m?'אכל':'אכלה';
+
+function onePie(k,d,col,sz){
+  const r=47,c=50;let s=`<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true">`;
+  if(d===1)s+=`<circle cx="50" cy="50" r="${r}" fill="${k?col:'#fff'}" stroke="#555" stroke-width="2"/>`;
+  else for(let i=0;i<d;i++){const a1=-Math.PI/2+i*2*Math.PI/d,a2=a1+2*Math.PI/d;
+    s+=`<path d="M50 50 L${(c+r*Math.cos(a1)).toFixed(2)} ${(c+r*Math.sin(a1)).toFixed(2)} A${r} ${r} 0 0 1 ${(c+r*Math.cos(a2)).toFixed(2)} ${(c+r*Math.sin(a2)).toFixed(2)} Z" fill="${i<k?col:'#fff'}" stroke="#555" stroke-width="2"/>`}
+  return s+'</svg>'}
+function pie(n,d,col='#ff7a59',sz=110){const p=Math.max(1,Math.ceil(n/d));let o='';for(let i=0;i<p;i++)o+=onePie(Math.min(d,n-i*d),d,col,sz);return `<div class="pies">${o}</div>`}
+function bar(n,d,col='#2f80ed',w=320){const p=Math.max(1,Math.ceil(n/d));let o='';for(let b=0;b<p;b++){const k=Math.min(d,n-b*d);o+=`<div class="fbar" style="width:min(100%,${w}px)">${Array.from({length:d},(_,i)=>`<i${i<k?` style="background:${col}"`:''}></i>`).join('')}</div>`}return `<div class="fbars">${o}</div>`}
+const barRow=(n,d,col)=>`<div class="barrow"><span class="lab">${fr(n,d)}</span>${bar(n,d,col,300)}</div>`;
+
+function mcF(q,c,wr,explain,show=fxs){
+  const val=x=>x[0]/x[1],seen=[val(c)],w=[],has=v=>seen.some(s=>Math.abs(s-v)<1e-9);
+  for(const x of wr){if(x[1]>0&&x[0]>0&&!has(val(x))){seen.push(val(x));w.push(x)}}
+  let t=0;while(w.length<3&&t++<80){const x=[Math.max(1,c[0]+rnd(-3,3)),Math.max(2,c[1]+rnd(-3,3))];if(!has(val(x))){seen.push(val(x));w.push(x)}}
+  return{kind:'mc',q,opts:shuffle([c,...w.slice(0,3)]).map(x=>({t:show(x),ok:x===c})),explain};
+}
+const frQ=(q,n,d,explain,strict)=>({kind:'fr',q,ans:[n,d],explain,strict:!!strict});
+
+/* ---------- מכונת התרגילים ---------- */
+const SYM={add:'+',sub:'−',mul:'×',div:'÷'};
+function expandTxt(a,b,k){return k===1?`${fr(a,b)} — כבר עם המכנה הזה.`:L(`${fr(a,b)} = ${fr(`${a} × ${k}`,`${b} × ${k}`)} = ${fr(a*k,b*k)}`)}
+function finishSteps(N,D){
+  const S=[];if(N===0){S.push('התשובה: <b>0</b> 🎉');return S}
+  const g=gcd(N,D);let n=N,d=D;
+  if(g>1){n=N/g;d=D/g;S.push(`מצמצמים: גם ${N} וגם ${D} מתחלקים ב־${g}. ${L(`${fr(N,D)} = ${fr(`${N} ÷ ${g}`,`${D} ÷ ${g}`)} = ${fx(n,d)}`)}`)}
+  else if(D>1)S.push(`אפשר לצמצם? אין מספר (חוץ מ־1) שמחלק גם את ${N} וגם את ${D}, אז ${fr(N,D)} כבר מצומצם.`);
+  if(d===1){S.push(`התשובה: <b>${n}</b> 🎉`);return S}
+  if(n>d){const w=Math.floor(n/d),r=n%d;
+    S.push(`${fr(n,d)} הוא <b>שבר מדומה</b> (המונה גדול מהמכנה), אז נהפוך אותו למספר מעורב: ${L(`${n} ÷ ${d} = ${w}`)} ושארית ${r}. ${L(`${fr(n,d)} = ${mx(w,r,d)}`)}`);
+    S.push(`התשובה: ${L(`${fr(n,d)} = ${mx(w,r,d)}`)} 🎉`)}
+  else S.push(`התשובה: ${fr(n,d)} 🎉`);
+  return S;
+}
+function opSteps(op,a,b,c,d){
+  const S=[];let N,D;
+  if(op==='add'||op==='sub'){
+    const s=SYM[op],verb=op==='add'?'מחברים':'מחסירים';
+    if(b===d){N=op==='add'?a+c:a-c;D=b;
+      S.push(`המכנים שווים (${b}), כלומר החלקים באותו גודל — אפשר ${op==='add'?'לחבר':'לחסר'} מיד.`);
+      S.push(`${verb} את המונים, והמכנה נשאר ${b}: ${L(`${fr(a,b)} ${s} ${fr(c,d)} = ${fr(`${a} ${s} ${c}`,b)} = ${fr(N,D)}`)}`)}
+    else{const M=lcm(b,d),k1=M/b,k2=M/d,A=a*k1,C=c*k2;N=op==='add'?A+C:A-C;D=M;
+      S.push(`המכנים שונים (${b} ו־${d}), כלומר החלקים בגדלים שונים. מחפשים <b>מכנה משותף</b> — המספר הקטן ביותר ששני המכנים מתחלקים בו: <b>${M}</b>.`);
+      S.push(`מרחיבים את שני השברים למכנה ${M}:<br>${expandTxt(a,b,k1)}<br>${expandTxt(c,d,k2)}`);
+      S.push(`עכשיו המכנים שווים, ו${verb} את המונים: ${L(`${fr(A,M)} ${s} ${fr(C,M)} = ${fr(`${A} ${s} ${C}`,M)} = ${fr(N,D)}`)}`)}
+  }else if(op==='mul'){
+    if(b===1||d===1)S.push(`מספר שלם אפשר לכתוב כשבר עם מכנה 1: ${b===1?L(`${a} = ${fr(a,1)}`):L(`${c} = ${fr(c,1)}`)}`);
+    N=a*c;D=b*d;
+    S.push(`מכפילים <b>מונה במונה</b> ו<b>מכנה במכנה</b>: ${L(`${fr(a,b)} × ${fr(c,d)} = ${fr(`${a} × ${c}`,`${b} × ${d}`)} = ${fr(N,D)}`)}`);
+  }else{
+    S.push(`<b>משאירים</b> את ${fx(a,b)}, <b>הופכים</b> את החילוק לכפל, ו<b>הופכים</b> את ${fx(c,d)} — ההופכי שלו הוא ${fr(d,c)}.`);
+    N=a*d;D=b*c;
+    S.push(`עכשיו כופלים כרגיל: ${L(`${fr(a,b)} × ${fr(d,c)} = ${fr(`${a} × ${d}`,`${b} × ${c}`)} = ${fr(N,D)}`)}`);
+  }
+  return S.concat(finishSteps(N,D));
+}
+function machineHTML(op,presets){
+  const s=SYM[op],inp=(id,min,v)=>`<input id="${id}" type="number" min="${min}" max="99" value="${v}">`;
+  return `<p>בחרו תרגיל או כתבו משלכם (מספר שלם = מכנה 1), ולחצו "הצעד הבא":</p>
+  <div class="chips" id="opPresets">${presets.map(p=>`<button class="btn sm alt" data-p="${p.join(',')}">${L(`${fx(p[0],p[1])} ${s} ${fx(p[2],p[3])}`)}</button>`).join('')}</div>
+  <div class="numrow opin" style="direction:ltr;justify-content:center"><span class="fr fin">${inp('on1',0,presets[0][0])}${inp('od1',1,presets[0][1])}</span><b class="opsym">${s}</b><span class="fr fin">${inp('on2',0,presets[0][2])}${inp('od2',1,presets[0][3])}</span><button class="btn" id="opGo">התחל</button></div>
+  <div class="stepbox" id="opEx" style="font-weight:700"></div><ol class="check" id="opSteps"></ol>
+  <div class="numrow"><button class="btn" id="opNext">הצעד הבא ←</button><button class="btn sm alt" id="opAll">הצג הכול</button></div>`;
+}
+function machineInit(op){
+  let S=[],k=0;
+  const render=()=>{$('#opSteps').innerHTML=S.slice(0,k).map(x=>`<li>${x}</li>`).join('');$('#opNext').disabled=k>=S.length;$('#opAll').disabled=k>=S.length};
+  const go=()=>{
+    const v=['on1','od1','on2','od2'].map(id=>parseInt($('#'+id).value,10));const[a,b,c,d]=v;
+    let err='';
+    if(v.some(isNaN)||a<0||c<0||b<1||d<1||v.some(x=>x>99))err='כתבו מונים בין 0 ל־99 ומכנים בין 1 ל־99.';
+    else if(op==='sub'&&a*d<c*b)err='כאן מחסירים שבר קטן משבר גדול — החליפו את הסדר.';
+    else if(op==='div'&&c===0)err='אי אפשר לחלק ב־0!';
+    if(err){$('#opEx').innerHTML=err;S=[];k=0;render();return}
+    $('#opEx').innerHTML=`התרגיל: ${L(`${fx(a,b)} ${SYM[op]} ${fx(c,d)}`)}`;S=opSteps(op,a,b,c,d);k=1;render();
+  };
+  $('#opGo').onclick=go;$('#opNext').onclick=()=>{if(k<S.length){k++;render()}};$('#opAll').onclick=()=>{k=S.length;render()};
+  document.querySelectorAll('#opPresets button').forEach(x=>x.onclick=()=>{const p=x.dataset.p.split(',');['on1','od1','on2','od2'].forEach((id,i)=>$('#'+id).value=p[i]);go()});
+  go();
+}
+
+/* ---------- נושא 1: מה זה שבר ---------- */
+function lessonWhat(){return `
+<section class="sec"><h2>🍕 מה זה שבר?</h2>
+<p>חותכים פיצה ל־<b>4 חלקים שווים</b> ואוכלים <b>3</b> מהם. איזה חלק מהפיצה אכלנו? כותבים את זה בעזרת <b>שבר</b>:</p>
+<div class="frdemo">${pie(3,4,'#ff7a59',140)}
+<div class="frbig"><span class="num">3</span><span class="lab2 n">המונה (למעלה): כמה חלקים לקחנו</span><span class="ln"></span><span></span><span class="num den">4</span><span class="lab2 d">המכנה (למטה): לכמה חלקים שווים חילקנו</span></div></div>
+<p>קוראים: <b>"שלושה רבעים"</b>, או בפשטות <b>"שלוש חלקי ארבע"</b>. הקו באמצע נקרא <b>קו השבר</b>.</p>
+<div class="warn"><b>חשוב!</b> החלקים חייבים להיות <b>שווים</b>. אם חותכים פיצה לחתיכה ענקית ולחתיכה קטנטנה — זה לא חצאים.</div></section>
+
+<section class="sec"><h2>🔬 מעבדת השברים</h2><p>שנו את המונה ואת המכנה וראו מה קורה:</p>
+<div class="ctrls"><div class="ctrl"><span>מונה</span><button data-c="n+">+</button><output id="fnv">3</output><button data-c="n-">−</button></div>
+<div class="ctrl"><span>מכנה</span><button data-c="d+">+</button><output id="fdv">4</output><button data-c="d-">−</button></div></div>
+<div id="frOut"></div></section>
+
+<section class="sec"><h2>🗣️ איך קוראים שבר?</h2>
+<p>קודם קוראים את <b>המונה</b> (כמה), ואחר כך את <b>שם החלק</b> לפי המכנה:</p>
+<table class="t"><tr><th>מכנה</th><th>חלק אחד</th><th>שני חלקים</th><th>שלושה חלקים</th></tr>
+${[2,3,4,5,6,7,8,9,10].map(d=>`<tr><td>${d}</td><td>${fr(1,d)} ${frWords(1,d)}</td><td>${fr(2,d)} ${frWords(2,d)}</td><td>${fr(3,d)} ${frWords(3,d)}</td></tr>`).join('')}</table>
+<div class="tip">💡 חצי, שליש ורבע הם בלשון זכר: <b>שני</b> שלישים, <b>שלושה</b> רבעים. מחמישית והלאה — בלשון נקבה: <b>שתי</b> חמישיות, <b>שלוש</b> שמיניות.</div>
+<div class="fun">🌟 תמיד אפשר גם לקרוא <b>"... חלקי ..."</b>: ${fr(5,12)} = "חמש חלקי שתים־עשרה". זה נכון לכל שבר!</div></section>
+
+<section class="sec"><h2>🧮 יותר משלם: שבר מדומה ומספר מעורב</h2>
+<p>מה קורה כשהמונה <b>גדול</b> מהמכנה? למשל ${fr(7,4)} — שבעה רבעים. בפיצה אחת יש רק 4 רבעים, אז צריך עוד פיצה:</p>
+${pie(7,4,'#ff7a59',100)}
+<p>יש לנו <b>פיצה שלמה אחת</b> ועוד <b>3 רבעים</b>: ${L(`${fr(7,4)} = ${mx(1,3,4)}`)}</p>
+<ul class="check"><li>${fr(7,4)} נקרא <b>שבר מדומה</b> — המונה גדול מהמכנה (או שווה לו).</li>
+<li>${mx(1,3,4)} נקרא <b>מספר מעורב</b> — מספר שלם ועוד שבר. קוראים: "אחד ושלושה רבעים".</li></ul>
+<div class="tip"><b>משבר מדומה למעורב:</b> מחלקים: ${L('7 ÷ 4 = 1')} ושארית 3, לכן ${L(`${fr(7,4)} = ${mx(1,3,4)}`)}.<br><b>ממעורב לשבר מדומה:</b> שלמים כפול מכנה, ועוד המונה: ${L('2 × 3 + 1 = 7')}, לכן ${L(`${mx(2,1,3)} = ${fr(7,3)}`)}.</div>
+<div class="fun">🎯 כשהמונה <b>שווה</b> למכנה, יש לנו בדיוק שלם אחד: ${L(`${fr(4,4)} = ${fr(8,8)} = 1`)}</div></section>`}
+function initWhat(){
+  let n=3,d=4;
+  const render=()=>{
+    $('#fnv').textContent=n;$('#fdv').textContent=d;
+    const w=d>1?frWords(n,d):null,c=chalki(n,d);
+    let st;
+    if(n===0)st='המונה 0 — לא לקחנו אף חלק, אז השבר שווה 0.';
+    else if(d===1)st=`מכנה 1 — לא חילקנו בכלל! ${L(`${fr(n,1)} = ${n}`)}, מספר שלם.`;
+    else if(n<d)st=`המונה קטן מהמכנה, אז השבר <b>קטן משלם</b>. חסרים עוד ${d-n} חלקים כדי להשלים לשלם.`;
+    else if(n===d)st=`המונה שווה למכנה — זה בדיוק <b>שלם אחד</b>! ${L(`${fr(n,d)} = 1`)}`;
+    else{const W=Math.floor(n/d),r=n%d;st=`המונה גדול מהמכנה — <b>שבר מדומה</b>, יותר משלם: ${L(`${fr(n,d)} = ${r?mx(W,r,d):W}`)}`}
+    $('#frOut').innerHTML=`<div class="eqbox" style="font-size:2.2rem">${fr(n,d)}</div>${pie(n,d,'#ff7a59',d>6?120:100)}${bar(n,d)}
+    <p style="text-align:center">קוראים: <b>"${w||c}"</b>${w?` (או: "${c}")`:''}</p><div class="tip">${st}</div>`;
+  };
+  document.querySelectorAll('.ctrl button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;if(c==='n+'&&n<Math.min(24,3*d))n++;if(c==='n-'&&n>0)n--;if(c==='d+'&&d<12)d++;if(c==='d-'&&d>1){d--;n=Math.min(n,3*d)}render()});
+  render();
+}
+const genWhat=[
+ ()=>{const d=rnd(3,8),k=rnd(1,d-1);return mcF(`איזה חלק מהעיגול צבוע?<div class="qpic">${pie(k,d,'#ff7a59',130)}</div>`,[k,d],[[d-k,d],[k,d+1],[d,k],[k,d-k]],`העיגול חולק ל־${d} חלקים שווים (המכנה), ו־${k} מהם צבועים (המונה). לכן ${fr(k,d)}.`)},
+ ()=>{const d=rnd(4,10),k=rnd(1,d-1);return mcF(`איזה חלק מהפס צבוע?<div class="qpic">${bar(k,d,'#2f80ed',300)}</div>`,[k,d],[[d-k,d],[k,d-k],[d,k]],`הפס מחולק ל־${d} חלקים שווים, ו־${k} מהם צבועים: ${fr(k,d)}.`)},
+ ()=>{const d=rnd(3,10),n=rnd(1,d-1),c=frWords(n,d);const ws=[frWords(n,d===10?9:d+1),frWords(Math.min(9,n+1),d),`${NUM_C[d]} חלקי ${NUM_C[n]}`,frWords(n,d-1)].filter(x=>x&&x!==c);return mc(`איך קוראים את השבר ${fr(n,d)} ?`,c,ws,`המונה הוא ${n} והמכנה הוא ${d}. קוראים: "${c}" (או "${chalki(n,d)}").`)},
+ ()=>{const d=rnd(3,10),n=rnd(1,d-1),w=frWords(n,d);return mcF(`איזה שבר הוא "${w}"?`,[n,d],[[d,n],[n,d+1],[n+1,d]],`"${w}": המונה (כמה חלקים) הוא ${n}, והמכנה (איזה חלקים) הוא ${d}.`)},
+ ()=>{const d=rnd(3,9),n=rnd(1,d-1);return mc(`בשבר ${fr(n,d)} — מהו המכנה?`,d,[n,n+d,d*n],`המכנה הוא המספר <b>למטה</b> (${d}) — לכמה חלקים שווים חילקנו. המונה (למעלה) הוא ${n}.`)},
+ ()=>{const d=pick([2,3,4,5,6,8]),w=rnd(1,3),r=rnd(1,d-1),n=w*d+r;return mcF(`איך כותבים את השבר המדומה ${fr(n,d)} כמספר מעורב?`,[n,d],[[n+1,d],[n-d,d],[n+d,d]],`${L(`${n} ÷ ${d} = ${w}`)} ושארית ${r}. לכן ${L(`${fr(n,d)} = ${mx(w,r,d)}`)}.`,mixOf)},
+ ()=>{const d=pick([2,3,4,5,6,8]),w=rnd(1,3),r=rnd(1,d-1),n=w*d+r;return frQ(`כתבו את המספר המעורב ${mx(w,r,d)} כשבר מדומה:`,n,d,`בכל שלם יש ${d} חלקים: ${L(`${w} × ${d} + ${r} = ${n}`)}. לכן ${L(`${mx(w,r,d)} = ${fr(n,d)}`)}.`)},
+ ()=>{const d=pick([4,6,8,10,12]),k=rnd(1,d-1),P=pick(people),left=Math.random()<.5,a=left?d-k:k;return frQ(`פיצה נחתכה ל־${d} משולשים שווים. ${P.n} ${ate(P)} ${k} משולשים. איזה חלק מהפיצה ${left?'נשאר':ate(P)}?`,a,d,`הפיצה חולקה ל־${d} חלקים, לכן המכנה ${d}. ${left?`נשארו ${L(`${d} − ${k} = ${d-k}`)} חלקים`:`${P.n} ${ate(P)} ${k} חלקים`}: ${fr(a,d)}.`)}
+];
+
+/* ---------- נושא 2: שברים שווים, צמצום והשוואה ---------- */
+function lessonEq(){return `
+<section class="sec"><h2>🟰 שברים שווים</h2>
+<p>תסתכלו על הפסים: כולם צבועים <b>באותו אורך בדיוק</b> — אבל השברים נראים שונים!</p>
+${barRow(1,2,'#1fb58f')}${barRow(2,4,'#1fb58f')}${barRow(4,8,'#1fb58f')}
+<div class="eqbox">${fr(1,2)} = ${fr(2,4)} = ${fr(4,8)}</div>
+<div class="tip"><b>הרחבה:</b> כופלים את המונה ואת המכנה <b>באותו מספר</b>. השבר נשאר שווה — רק החלקים קטנים יותר ויש יותר מהם.<br>${L(`${fr(1,2)} = ${fr('1 × 3','2 × 3')} = ${fr(3,6)}`)}</div>
+<div class="tip"><b>צמצום:</b> מחלקים את המונה ואת המכנה <b>באותו מספר</b>.<br>${L(`${fr(6,8)} = ${fr('6 ÷ 2','8 ÷ 2')} = ${fr(3,4)}`)}</div>
+<p>שבר <b>מצומצם</b> הוא שבר שאי אפשר לצמצם יותר — אין מספר (חוץ מ־1) שמחלק גם את המונה וגם את המכנה. למשל ${fr(3,4)}.</p>
+<div class="warn"><b>שימו לב:</b> מותר רק לכפול או לחלק את שניהם. אם <b>מוסיפים</b> אותו מספר למעלה ולמטה — השבר משתנה! ${fr(1,2)} זה לא ${fr(2,3)}.</div></section>
+
+<section class="sec"><h2>🔬 מעבדת ההרחבה</h2><p>בחרו שבר ובכמה להכפיל:</p>
+<div class="ctrls"><div class="ctrl"><span>מונה</span><button data-c="n+">+</button><output id="env">2</output><button data-c="n-">−</button></div>
+<div class="ctrl"><span>מכנה</span><button data-c="d+">+</button><output id="edv">3</output><button data-c="d-">−</button></div>
+<div class="ctrl"><span>כופלים ב־</span><button data-c="k+">+</button><output id="ekv">2</output><button data-c="k-">−</button></div></div>
+<div id="eqOut"></div></section>
+
+<section class="sec"><h2>✂️ מכונת הצמצום</h2>
+<div class="numrow" style="direction:ltr;justify-content:center"><span class="fr fin"><input id="sn" type="number" min="1" max="999" value="12"><input id="sd" type="number" min="1" max="999" value="18"></span><button class="btn" id="sGo">צמצם ✂️</button></div>
+<div class="stepbox" id="sOut"></div></section>
+
+<section class="sec"><h2>⚖️ איזה שבר גדול יותר?</h2>
+<h3>1. מכנים שווים — מסתכלים על המונה</h3>
+${barRow(3,7,'#a35cf0')}${barRow(5,7,'#a35cf0')}
+<p>החלקים באותו גודל, אז למי שיש <b>יותר חלקים</b> — גדול יותר: ${L(`${fr(5,7)} &gt; ${fr(3,7)}`)}</p>
+<h3>2. מונים שווים — מכנה גדול = חלקים קטנים!</h3>
+${barRow(1,4,'#ff7a59')}${barRow(1,8,'#ff7a59')}
+<p>פיצה שמתחלקת בין 8 ילדים נותנת לכל אחד <b>פחות</b> מפיצה שמתחלקת בין 4: ${L(`${fr(1,4)} &gt; ${fr(1,8)}`)}</p>
+<div class="warn">זה מבלבל: 8 גדול מ־4, אבל ${fr(1,8)} <b>קטן</b> מ־${fr(1,4)}!</div>
+<h3>3. הכול שונה — מביאים למכנה משותף</h3>
+<p>מי גדול יותר, ${fr(2,3)} או ${fr(3,4)}? מרחיבים את שניהם למכנה 12:</p>
+<div class="eqbox">${fr(2,3)} = ${fr(8,12)} &nbsp;&nbsp; ${fr(3,4)} = ${fr(9,12)}</div>
+<p>עכשיו קל: ${L(`${fr(9,12)} &gt; ${fr(8,12)}`)}, לכן ${L(`${fr(3,4)} &gt; ${fr(2,3)}`)}.</p>
+<div class="fun">🌟 <b>טריק:</b> משווים לחצי. ${fr(3,8)} קטן מחצי (חצי זה ${fr(4,8)}), ו־${fr(4,7)} גדול מחצי — אז ${L(`${fr(4,7)} &gt; ${fr(3,8)}`)}.</div></section>`}
+function initEq(){
+  let n=2,d=3,k=2;
+  const render=()=>{$('#env').textContent=n;$('#edv').textContent=d;$('#ekv').textContent=k;
+    $('#eqOut').innerHTML=`<div class="eqbox">${fr(n,d)} = ${fr(`${n} × ${k}`,`${d} × ${k}`)} = ${fr(n*k,d*k)}</div>${barRow(n,d,'#1fb58f')}${barRow(n*k,d*k,'#2f80ed')}<p style="text-align:center">אותו אורך! כל חלק נחתך ל־${k}, אז יש פי ${k} חלקים — וכל אחד קטן פי ${k}.</p>`};
+  document.querySelectorAll('.ctrl button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;if(c==='n+'&&n<d-1)n++;if(c==='n-'&&n>1)n--;if(c==='d+'&&d<8)d++;if(c==='d-'&&d>2){d--;n=Math.min(n,d-1)}if(c==='k+'&&k<5)k++;if(c==='k-'&&k>1)k--;render()});
+  render();
+  const simp=()=>{const a=parseInt($('#sn').value,10),b=parseInt($('#sd').value,10),o=$('#sOut');
+    if(!(a>=1&&b>=1&&a<=999&&b<=999)){o.innerHTML='כתבו מונה ומכנה בין 1 ל־999.';return}
+    const g=gcd(a,b),cd=divisors(g);let h=`<p>המחלקים המשותפים של ${a} ו־${b}: ${L(cd.join(', '))}</p>`;
+    if(g===1)h+=`<p>המחלק המשותף היחיד הוא 1, לכן ${fr(a,b)} <b>כבר מצומצם</b>. 👍</p>`;
+    else{h+=`<p>הגדול ביותר הוא <b>${g}</b>. מחלקים בו את המונה ואת המכנה:</p><div class="eqbox">${fr(a,b)} = ${fr(`${a} ÷ ${g}`,`${b} ÷ ${g}`)} = ${fx(a/g,b/g)}</div>`;
+      if(cd.length>2)h+=`<div class="tip">💡 אפשר גם בכמה צעדים קטנים — למשל לחלק קודם ב־${cd[1]} ואז להמשיך. בסוף מגיעים לאותה תשובה.</div>`}
+    o.innerHTML=h};
+  $('#sGo').onclick=simp;simp();
+}
+const EQP=[[2,4],[3,6],[4,8],[6,8],[2,6],[3,9],[4,6],[6,9],[5,10],[8,12],[6,10],[9,12],[10,15],[4,10],[12,16],[8,10],[12,18],[15,20]];
+const genEq=[
+ ()=>{const[n,d]=pick(EQP),g=gcd(n,d);return frQ(`צמצמו את השבר ${fr(n,d)} עד הסוף:`,n/g,d/g,`גם ${n} וגם ${d} מתחלקים ב־${g}: ${L(`${fr(n,d)} = ${fr(`${n} ÷ ${g}`,`${d} ÷ ${g}`)} = ${fr(n/g,d/g)}`)}.`,true)},
+ ()=>{const[n,d]=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[5,6]]),k=rnd(2,5);return num(`השלימו את המספר החסר: ${L(`${fr(n,d)} = ${fr('?',d*k)}`)}`,n*k,`המכנה גדל פי ${k} (${L(`${d} × ${k} = ${d*k}`)}), אז גם המונה גדל פי ${k}: ${L(`${n} × ${k} = ${n*k}`)}.`)},
+ ()=>{const[n,d]=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[5,6]]),k=rnd(2,5);return num(`השלימו את המספר החסר: ${L(`${fr(n,d)} = ${fr(n*k,'?')}`)}`,d*k,`המונה גדל פי ${k} (${L(`${n} × ${k} = ${n*k}`)}), אז גם המכנה: ${L(`${d} × ${k} = ${d*k}`)}.`)},
+ ()=>{const[n,d]=pick([[1,2],[1,3],[2,3],[3,4],[2,5]]),k=rnd(2,4);return mcF(`איזה שבר שווה ל־${fr(n,d)}?`,[n*k,d*k],[[n*k,d*k+1],[n+k,d+k],[n*k+1,d*k],[d,n]],`מרחיבים — כופלים את המונה ואת המכנה ב־${k}: ${L(`${fr(n,d)} = ${fr(n*k,d*k)}`)}.`)},
+ ()=>{const d=rnd(5,12);let a=rnd(1,d-1),b=rnd(1,d-1);while(b===a)b=rnd(1,d-1);const B=Math.max(a,b),S=Math.min(a,b);return mc('איזה שבר גדול יותר?',fr(B,d),[fr(S,d),'הם שווים'],`המכנים שווים, אז החלקים באותו גודל. למי שיש יותר חלקים (מונה גדול) — גדול יותר: ${L(`${fr(B,d)} &gt; ${fr(S,d)}`)}.`)},
+ ()=>{let a=rnd(2,10),b=rnd(2,10);while(b===a)b=rnd(2,10);const lo=Math.min(a,b),hi=Math.max(a,b);return mc('איזה שבר גדול יותר?',fr(1,lo),[fr(1,hi),'הם שווים'],`המונים שווים. כשהמכנה גדול יותר מחלקים ליותר חלקים, אז כל חלק <b>קטן</b> יותר. לכן ${L(`${fr(1,lo)} &gt; ${fr(1,hi)}`)}.`)},
+ ()=>{const[x,y]=pick([[[2,3],[3,4]],[[3,5],[1,2]],[[5,6],[3,4]],[[2,5],[1,3]],[[3,8],[1,4]],[[5,8],[2,3]],[[4,5],[7,10]],[[1,2],[4,7]]]);const M=lcm(x[1],y[1]),X=x[0]*M/x[1],Y=y[0]*M/y[1],B=X>Y?x:y,S=X>Y?y:x;return mc('איזה שבר גדול יותר?',fr(...B),[fr(...S),'הם שווים'],`מביאים למכנה משותף ${M}: ${L(`${fr(...x)} = ${fr(X,M)}`)} ו־${L(`${fr(...y)} = ${fr(Y,M)}`)}. לכן ${fr(...B)} גדול יותר.`)},
+ ()=>{const d=rnd(4,15),n=rnd(2,d-1),g=gcd(n,d),y='כן, אי אפשר לצמצם',no='לא, אפשר לצמצם';return mc(`האם השבר ${fr(n,d)} מצומצם?`,g===1?y:no,[g===1?no:y],g===1?`אין מספר (חוץ מ־1) שמחלק גם את ${n} וגם את ${d}.`:`גם ${n} וגם ${d} מתחלקים ב־${g}: ${L(`${fr(n,d)} = ${fr(n/g,d/g)}`)}.`)}
+];
+
+/* ---------- נושא 3: חיבור ---------- */
+function lessonAdd(){return `
+<section class="sec"><h2>➕ מכנים שווים — הכי קל!</h2>
+<p>${L(`${fr(1,5)} + ${fr(2,5)}`)}: יש לנו חמישית אחת, ועוד שתי חמישיות. ביחד — שלוש חמישיות!</p>
+${barRow(1,5,'#ff7a59')}${barRow(2,5,'#2f80ed')}${barRow(3,5,'#a35cf0')}
+<div class="eqbox">${fr(1,5)} + ${fr(2,5)} = ${fr('1 + 2',5)} = ${fr(3,5)}</div>
+<div class="tip">כשהמכנים שווים: <b>מחברים רק את המונים</b>. המכנה נשאר אותו דבר, כי גודל החלקים לא משתנה.</div>
+<div class="warn"><b>הטעות הכי נפוצה:</b> לחבר גם את המכנים! ${L(`${fr(1,2)} + ${fr(1,2)}`)} זה לא ${fr(2,4)} — זה ${L(`${fr(2,2)} = 1`)}. חצי פיצה ועוד חצי פיצה = פיצה שלמה 🍕</div></section>
+
+<section class="sec"><h2>🔀 מכנים שונים — קודם מכנה משותף</h2>
+<p>אי אפשר לחבר ישר ${fr(1,2)} ו־${fr(1,3)}, כי החלקים בגדלים שונים. קודם חותכים את שניהם לחלקים <b>באותו גודל</b>:</p>
+${barRow(1,2,'#ff7a59')}${barRow(3,6,'#ff7a59')}${barRow(1,3,'#2f80ed')}${barRow(2,6,'#2f80ed')}
+<ul class="check"><li><b>1. מוצאים מכנה משותף</b> — מספר ששני המכנים מתחלקים בו (הכי טוב: הקטן ביותר). ל־2 ול־3 זה 6.</li>
+<li><b>2. מרחיבים</b> כל שבר למכנה הזה: ${L(`${fr(1,2)} = ${fr(3,6)}`)}, ${L(`${fr(1,3)} = ${fr(2,6)}`)}.</li>
+<li><b>3. מחברים את המונים:</b> ${L(`${fr(3,6)} + ${fr(2,6)} = ${fr(5,6)}`)}.</li>
+<li><b>4. מצמצמים</b> אם אפשר, ושבר מדומה הופכים למספר מעורב.</li></ul>
+<div class="tip">💡 <b>איך מוצאים מכנה משותף?</b> עוברים על הכפולות של המכנה הגדול עד שמוצאים אחת שמתחלקת גם במכנה השני. ל־4 ול־6: ${L('6')} ❌, ${L('12')} ✅. ואם אין רעיון — תמיד אפשר לכפול את שני המכנים זה בזה.</div></section>
+
+<section class="sec"><h2>🤖 מכונת החיבור — צעד אחר צעד</h2>${machineHTML('add',[[1,2,1,3],[2,7,3,7],[3,4,1,6],[2,3,3,4],[5,8,3,8]])}</section>
+
+<section class="sec"><h2>🌟 לחכמים: מספרים מעורבים</h2>
+<p>${L(`${mx(2,1,3)} + ${mx(1,1,2)}`)}: מחברים את <b>השלמים</b> לחוד (${L('2 + 1 = 3')}) ואת <b>השברים</b> לחוד (${L(`${fr(1,3)} + ${fr(1,2)} = ${fr(5,6)}`)}).</p>
+<div class="eqbox">${mx(2,1,3)} + ${mx(1,1,2)} = ${mx(3,5,6)}</div>
+<div class="tip">אם השברים ביחד יוצאים יותר משלם — מעבירים את השלם לצד של השלמים: ${L(`${mx(1,3,4)} + ${mx(1,2,4)} = ${mx(2,5,4)} = ${mx(3,1,4)}`)}</div></section>`}
+function initAdd(){machineInit('add')}
+const ADDP=[[2,3],[2,4],[3,4],[2,5],[3,6],[4,6],[2,6],[4,8],[3,5],[4,5],[2,8],[5,10],[6,8],[3,9]];
+function addDiff(){const[b,d]=pick(shuffle(ADDP).map(p=>Math.random()<.5?p:[p[1],p[0]]));const a=rnd(1,b-1),c=rnd(1,d-1),M=lcm(b,d),A=a*M/b,C=c*M/d;
+  return frQ(`חשבו: ${L(`${fr(a,b)} + ${fr(c,d)}`)} = ?`,A+C,M,`מכנה משותף: ${M}. ${L(`${fr(a,b)} + ${fr(c,d)} = ${fr(A,M)} + ${fr(C,M)} = ${fr(A+C,M)}${tailEq(A+C,M)}`)}`)}
+const genAdd=[
+ ()=>{const d=rnd(3,12),a=rnd(1,d-2),c=rnd(1,d-1-a);return frQ(`חשבו: ${L(`${fr(a,d)} + ${fr(c,d)}`)} = ?`,a+c,d,`המכנים שווים — מחברים רק את המונים: ${L(`${fr(a,d)} + ${fr(c,d)} = ${fr(a+c,d)}${tailEq(a+c,d)}`)}`)},
+ ()=>{const d=rnd(3,8),a=rnd(2,d-1),c=rnd(d-a,d-1);return frQ(`חשבו: ${L(`${fr(a,d)} + ${fr(c,d)}`)} = ?<br><small>(מותר לכתוב שבר מדומה)</small>`,a+c,d,`${L(`${fr(a,d)} + ${fr(c,d)} = ${fr(a+c,d)}${tailEq(a+c,d)}`)}. ${a+c>d?'יצא יותר משלם!':''}`)},
+ addDiff,addDiff,
+ ()=>{const[b,d]=pick([[4,6],[6,8],[4,10],[6,9],[6,10],[8,12],[3,4],[2,5],[3,5],[4,6]]),hi=Math.max(b,d),lo=Math.min(b,d),M=lcm(b,d),ms=[];for(let m=hi;m<=M;m+=hi)ms.push(m);return num(`מהו המכנה המשותף הקטן ביותר של ${fr(1,b)} ו־${fr(1,d)}?`,M,`עוברים על הכפולות של ${hi}: ${L(ms.join(', '))}. המספר ${M} מתחלק גם ב־${lo}.`)},
+ ()=>{const d=pick([3,4,5,6]);return mcF(`כמה זה ${L(`${fr(1,d)} + ${fr(1,d)}`)} ?`,[2,d],[[2,2*d],[1,d],[2,d*d]],`מחברים רק את המונים: ${L(`${fr(1,d)} + ${fr(1,d)} = ${fr(2,d)}`)}. לא מחברים את המכנים — גודל החלקים לא משתנה!`)},
+ ()=>{const[P,Q]=two(),d=pick([4,6,8]),a=rnd(1,d-2),c=rnd(1,d-1-a);return frQ(`${P.n} ${ate(P)} ${fr(a,d)} מהעוגה, ו${Q.n} ${ate(Q)} ${fr(c,d)} מהעוגה. איזה חלק מהעוגה הם אכלו ביחד?`,a+c,d,`${L(`${fr(a,d)} + ${fr(c,d)} = ${fr(a+c,d)}${tailEq(a+c,d)}`)} מהעוגה.`)},
+ ()=>{const P=pick(people),[x,y]=pick([[[1,2],[1,4]],[[1,3],[1,6]],[[1,2],[1,3]],[[2,5],[1,10]],[[1,4],[3,8]]]),M=lcm(x[1],y[1]),X=x[0]*M/x[1],Y=y[0]*M/y[1],g=P.m?'הלך':'הלכה';return frQ(`${P.n} ${g} ${fr(...x)} קילומטר לבית הספר, ואחר כך עוד ${fr(...y)} קילומטר לספרייה. כמה קילומטר ${g} בסך הכול?`,X+Y,M,`${L(`${fr(...x)} + ${fr(...y)} = ${fr(X,M)} + ${fr(Y,M)} = ${fr(X+Y,M)}${tailEq(X+Y,M)}`)} קילומטר.`)}
+];
+
+/* ---------- נושא 4: חיסור ---------- */
+function lessonSub(){return `
+<section class="sec"><h2>➖ מכנים שווים</h2>
+<p>היו לנו ${fr(5,6)} מהפיצה, ואכלנו ${fr(2,6)}. כמה נשאר? מורידים 2 חלקים מתוך 5:</p>
+${barRow(5,6,'#ff7a59')}${barRow(3,6,'#1fb58f')}
+<div class="eqbox">${fr(5,6)} − ${fr(2,6)} = ${fr('5 − 2',6)} = ${fr(3,6)} = ${fr(1,2)}</div>
+<div class="tip">בדיוק כמו בחיבור: כשהמכנים שווים — <b>מחסירים רק את המונים</b>, והמכנה נשאר. ובסוף לא שוכחים לצמצם!</div>
+<div class="warn">אסור להחסיר את המכנים! ${L(`${fr(3,4)} − ${fr(1,4)}`)} זה ${fr(2,4)} (חצי), ולא ${fr(2,0)} 😱</div></section>
+
+<section class="sec"><h2>🔀 מכנים שונים</h2>
+<p>אותה שיטה כמו בחיבור: <b>מכנה משותף → הרחבה → חיסור מונים → צמצום</b>.</p>
+<div class="eqbox">${fr(3,4)} − ${fr(1,6)} = ${fr(9,12)} − ${fr(2,12)} = ${fr(7,12)}</div>
+<p class="say">המכנה המשותף של 4 ו־6 הוא 12: ${L(`${fr(3,4)} = ${fr(9,12)}`)} ו־${L(`${fr(1,6)} = ${fr(2,12)}`)}.</p></section>
+
+<section class="sec"><h2>1️⃣ חיסור משלם</h2>
+<p>כמה זה ${L(`1 − ${fr(3,8)}`)}? הטריק: כותבים את השלם כשבר עם אותו מכנה. שלם אחד = ${fr(8,8)}.</p>
+${barRow(8,8,'#ff7a59')}${barRow(5,8,'#1fb58f')}
+<div class="eqbox">1 − ${fr(3,8)} = ${fr(8,8)} − ${fr(3,8)} = ${fr(5,8)}</div>
+<div class="fun">🌟 <b>לחכמים:</b> ${L(`3 − ${fr(1,4)}`)}: לוקחים שלם אחד מה־3 והופכים אותו ל־${fr(4,4)}. ${L(`3 − ${fr(1,4)} = ${mx(2,4,4)} − ${fr(1,4)} = ${mx(2,3,4)}`)}</div></section>
+
+<section class="sec"><h2>🤖 מכונת החיסור — צעד אחר צעד</h2>${machineHTML('sub',[[5,6,1,6],[3,4,1,6],[1,1,3,8],[2,3,1,2],[7,4,1,3]])}</section>
+
+<section class="sec"><h2>✅ איך בודקים?</h2><div class="tip">בודקים בפעולה ההפוכה — חיבור: אם ${L(`${fr(5,8)} − ${fr(3,8)} = ${fr(2,8)}`)}, אז ${L(`${fr(2,8)} + ${fr(3,8)} = ${fr(5,8)}`)} ✅</div></section>`}
+function initSub(){machineInit('sub')}
+function subDiff(){let b,d,a,c,t=0;do{[b,d]=pick(ADDP);if(Math.random()<.5)[b,d]=[d,b];a=rnd(1,b-1);c=rnd(1,d-1);t++}while(a*d<=c*b&&t<50);if(a*d<=c*b){[a,b,c,d]=[c,d,a,b]}
+  const M=lcm(b,d),A=a*M/b,C=c*M/d;return frQ(`חשבו: ${L(`${fr(a,b)} − ${fr(c,d)}`)} = ?`,A-C,M,`מכנה משותף: ${M}. ${L(`${fr(a,b)} − ${fr(c,d)} = ${fr(A,M)} − ${fr(C,M)} = ${fr(A-C,M)}${tailEq(A-C,M)}`)}`)}
+const genSub=[
+ ()=>{const d=rnd(3,12),a=rnd(2,d),c=rnd(1,a-1);return frQ(`חשבו: ${L(`${fr(a,d)} − ${fr(c,d)}`)} = ?`,a-c,d,`המכנים שווים — מחסירים רק את המונים: ${L(`${fr(a,d)} − ${fr(c,d)} = ${fr(a-c,d)}${tailEq(a-c,d)}`)}`)},
+ subDiff,subDiff,
+ ()=>{const b=rnd(3,10),a=rnd(1,b-1);return frQ(`חשבו: ${L(`1 − ${fr(a,b)}`)} = ?`,b-a,b,`שלם אחד = ${fr(b,b)}. ${L(`${fr(b,b)} − ${fr(a,b)} = ${fr(b-a,b)}${tailEq(b-a,b)}`)}`)},
+ ()=>{const[x,y]=pick([[[3,4],[1,4]],[[1,2],[1,4]],[[2,3],[1,6]],[[4,5],[1,2]],[[7,8],[1,2]],[[3,4],[1,3]]]),M=lcm(x[1],y[1]),X=x[0]*M/x[1],Y=y[0]*M/y[1];return frQ(`בבקבוק היו ${fr(...x)} ליטר מיץ. שתו ממנו ${fr(...y)} ליטר. כמה מיץ נשאר בבקבוק?`,X-Y,M,`${L(`${fr(...x)} − ${fr(...y)} = ${fr(X,M)} − ${fr(Y,M)} = ${fr(X-Y,M)}${tailEq(X-Y,M)}`)} ליטר.`)},
+ ()=>{const d=rnd(4,12),a=rnd(1,d-1);return frQ(`כמה צריך להוסיף ל־${fr(a,d)} כדי לקבל שלם אחד?`,d-a,d,`שלם = ${fr(d,d)}, וחסרים ${L(`${d} − ${a} = ${d-a}`)} חלקים: ${fr(d-a,d)}.`)},
+ ()=>{const d=rnd(5,9),a=rnd(3,d-1),c=rnd(1,a-1),P=pick(people);return mcF(`${P.n} ${P.m?'חישב':'חישבה'}: ${L(`${fr(a,d)} − ${fr(c,d)} = ${fr(a-c,0)}`)}. מה התשובה הנכונה?`,[a-c,d],[[a-c,2*d],[a+c,d],[a-c,d-1]],`מחסירים רק את המונים — המכנה נשאר ${d}: ${L(`${fr(a,d)} − ${fr(c,d)} = ${fr(a-c,d)}`)}.`,x=>fr(x[0],x[1]))},
+ ()=>{const[P,Q]=two(),d=pick([6,8,10,12]),a=rnd(Math.ceil(d/2),d-1),c=rnd(1,a-1);return frQ(`${P.n} ${P.m?'צבע':'צבעה'} ${fr(a,d)} מהגדר, ו${Q.n} ${Q.m?'צבע':'צבעה'} ${fr(c,d)} מהגדר. בכמה ${P.n} ${P.m?'צבע':'צבעה'} יותר?`,a-c,d,`"בכמה יותר" זה חיסור: ${L(`${fr(a,d)} − ${fr(c,d)} = ${fr(a-c,d)}${tailEq(a-c,d)}`)}`)}
+];
+
+/* ---------- נושא 5: כפל ---------- */
+function lessonMul(){return `
+<section class="sec"><h2>✖️ מספר שלם כפול שבר</h2>
+<p>${L(`3 × ${fr(2,5)}`)} זה כמו לחבר ${fr(2,5)} שלוש פעמים: ${L(`${fr(2,5)} + ${fr(2,5)} + ${fr(2,5)} = ${fr(6,5)}`)}</p>
+<div class="eqbox">3 × ${fr(2,5)} = ${fr('3 × 2',5)} = ${fr(6,5)} = ${mx(1,1,5)}</div>
+<div class="tip">כופלים מספר שלם רק ב<b>מונה</b>. המכנה נשאר.</div></section>
+
+<section class="sec"><h2>🍬 שבר מכמות — "${fr(3,4)} מ־12"</h2>
+<p>המילה <b>"מ־"</b> בשברים פירושה <b>כפל</b>. כדי למצוא ${fr(3,4)} מ־12 ממתקים: מחלקים את 12 ל־<b>4 קבוצות שוות</b> (לפי המכנה), ולוקחים <b>3 קבוצות</b> (לפי המונה).</p>
+<div class="chips" id="qPre">${[[3,4,12],[2,3,15],[1,2,10],[3,5,20],[5,6,18],[1,4,8]].map(p=>`<button class="btn sm alt" data-q="${p.join(',')}">${fr(p[0],p[1])} מ־${p[2]}</button>`).join('')}</div>
+<div id="qOut"></div></section>
+
+<section class="sec"><h2>🧱 שבר כפול שבר</h2>
+<div class="tip"><b>הכלל:</b> מונה כפול מונה, ומכנה כפול מכנה.</div>
+<div class="eqbox">${fr(2,3)} × ${fr(3,4)} = ${fr('2 × 3','3 × 4')} = ${fr(6,12)} = ${fr(1,2)}</div>
+<p>למה זה עובד? ${L(`${fr(1,2)} × ${fr(1,3)}`)} פירושו "חצי משליש". חוצים שליש לשניים — ומקבלים שישית! בציור: המלבן מחולק ל־שורות לפי השבר הראשון ול־עמודות לפי השני, והחפיפה היא התשובה.</p>
+<div class="chips" id="aPre">${[[1,2,1,3],[2,3,3,4],[3,5,1,2],[3,4,3,4],[1,3,2,5]].map(p=>`<button class="btn sm alt" data-a="${p.join(',')}">${L(`${fr(p[0],p[1])} × ${fr(p[2],p[3])}`)}</button>`).join('')}</div>
+<div id="aOut"></div>
+<div class="fun">🌟 כשכופלים במספר <b>קטן משלם</b> — התוצאה <b>קטנה</b> יותר! (חצי מ־10 זה 5.)</div>
+<div class="tip">💡 <b>קיצור דרך:</b> אפשר לצמצם <b>לפני</b> שכופלים. ב־${L(`${fr(2,3)} × ${fr(3,4)}`)} ה־3 למעלה וה־3 למטה מתבטלים, וה־2 עם ה־4 מתצמצמים ל־1 ו־2: ${L(`${fr(1,1)} × ${fr(1,2)} = ${fr(1,2)}`)}.</div></section>
+
+<section class="sec"><h2>🤖 מכונת הכפל — צעד אחר צעד</h2>${machineHTML('mul',[[2,3,3,4],[3,1,2,5],[1,2,1,3],[5,6,3,10],[4,5,5,8]])}</section>`}
+function initMul(){
+  const q=(n,d,t)=>{const g=t/d;$('#qOut').innerHTML=`<div class="groups">${Array.from({length:d},(_,i)=>`<div class="grp${i<n?' on':''}">${'<i></i>'.repeat(g)}</div>`).join('')}</div>
+    <p style="text-align:center">${L(`${t} ÷ ${d} = ${g}`)} — בכל קבוצה ${g}. לוקחים ${n} ${n===1?'קבוצה':'קבוצות'}: ${L(`${n} × ${g} = ${n*g}`)}.</p><div class="eqbox">${fr(n,d)} × ${t} = ${n*g}</div>`};
+  document.querySelectorAll('#qPre button').forEach(b=>b.onclick=()=>q(...b.dataset.q.split(',').map(Number)));
+  const area=(a,b,c,d)=>{let cells='';for(let r=0;r<b;r++)for(let k=0;k<d;k++){const R=r<a,C=k<c;cells+=`<i style="background:${R&&C?'#a35cf0':R?'#ffc7b5':C?'#bcd6ff':'#fff'}"></i>`}
+    $('#aOut').innerHTML=`<div class="agrid" style="grid-template-columns:repeat(${d},1fr)">${cells}</div>
+    <p style="text-align:center"><span style="color:#e2603f;font-weight:800">כתום</span> = ${fr(a,b)} מהשורות · <span style="color:#2f80ed;font-weight:800">כחול</span> = ${fr(c,d)} מהעמודות · <span style="color:#a35cf0;font-weight:800">סגול</span> = החפיפה:<br>${L(`${a} × ${c} = ${a*c}`)} משבצות סגולות מתוך ${L(`${b} × ${d} = ${b*d}`)} → ${L(`${fr(a*c,b*d)}${tailEq(a*c,b*d)}`)}</p>`};
+  document.querySelectorAll('#aPre button').forEach(b=>b.onclick=()=>area(...b.dataset.a.split(',').map(Number)));
+  q(3,4,12);area(2,3,3,4);machineInit('mul');
+}
+const genMul=[
+ ()=>{const k=rnd(2,5),b=rnd(3,9),a=rnd(1,b-1);return frQ(`חשבו: ${L(`${k} × ${fr(a,b)}`)} = ?<br><small>(מותר לכתוב שבר מדומה)</small>`,k*a,b,`כופלים רק את המונה: ${L(`${k} × ${fr(a,b)} = ${fr(`${k} × ${a}`,b)} = ${fr(k*a,b)}${tailEq(k*a,b)}`)}`)},
+ ()=>{const b=pick([2,3,4,5,6,8,10]),a=rnd(1,b-1),t=b*rnd(2,6);return num(`כמה זה ${fr(a,b)} מ־${t}?`,a*t/b,`מחלקים ל־${b} קבוצות: ${L(`${t} ÷ ${b} = ${t/b}`)}. לוקחים ${a}: ${L(`${a} × ${t/b} = ${a*t/b}`)}.`)},
+ ()=>{const b=rnd(2,6),d=rnd(2,6),a=rnd(1,b-1),c=rnd(1,d-1);return frQ(`חשבו: ${L(`${fr(a,b)} × ${fr(c,d)}`)} = ?`,a*c,b*d,`מונה כפול מונה, מכנה כפול מכנה: ${L(`${fr(a,b)} × ${fr(c,d)} = ${fr(`${a} × ${c}`,`${b} × ${d}`)} = ${fr(a*c,b*d)}${tailEq(a*c,b*d)}`)}`)},
+ ()=>{const[a,b,c,d]=pick([[2,3,3,4],[3,4,2,9],[4,5,5,8],[2,5,5,6],[3,8,4,9],[5,6,3,10],[2,7,7,8]]);return frQ(`חשבו וצמצמו: ${L(`${fr(a,b)} × ${fr(c,d)}`)} = ?`,a*c,b*d,`${L(`${fr(a,b)} × ${fr(c,d)} = ${fr(a*c,b*d)}${tailEq(a*c,b*d)}`)}. אפשר גם לצמצם לפני הכפל!`)},
+ ()=>{const b=rnd(3,7),d=rnd(3,7),a=rnd(1,b-1),c=rnd(1,d-1);return mc(`איך כופלים ${L(`${fr(a,b)} × ${fr(c,d)}`)}?`,'מונה כפול מונה, ומכנה כפול מכנה',['מביאים למכנה משותף ומכפילים רק את המונים','הופכים את השבר השני וכופלים','מחברים את המונים ואת המכנים'],`בכפל לא צריך מכנה משותף! ${L(`${fr(a,b)} × ${fr(c,d)} = ${fr(a*c,b*d)}`)}.`)},
+ ()=>{const[t,a,b]=pick([[24,3,4],[30,2,3],[20,4,5],[28,1,4],[32,3,8],[36,5,6],[25,3,5]]);return num(`בכיתה יש ${t} תלמידים. ${fr(a,b)} מהם הגיעו לטיול. כמה תלמידים הגיעו לטיול?`,a*t/b,`${fr(a,b)} מ־${t}: ${L(`${t} ÷ ${b} = ${t/b}`)}, ואז ${L(`${t/b} × ${a} = ${a*t/b}`)} תלמידים.`)},
+ ()=>{const k=rnd(3,6),[a,b]=pick([[1,2],[2,3],[3,4],[1,3],[1,4]]);return frQ(`ב־${k} בקבוקים יש ${fr(a,b)} ליטר מים בכל אחד. כמה ליטר מים יש בסך הכול?<br><small>(מותר לכתוב שבר מדומה)</small>`,k*a,b,`${L(`${k} × ${fr(a,b)} = ${fr(k*a,b)}${tailEq(k*a,b)}`)} ליטר.`)},
+ ()=>{const t=pick([12,24,36,60]),[a,b]=pick([[1,2],[1,3],[2,3],[3,4]]);const s=`קטנה מ־${t}`;return mc(`כשכופלים את ${t} ב־${fr(a,b)}, התוצאה...`,s,[`גדולה מ־${t}`,`שווה ל־${t}`],`${fr(a,b)} קטן משלם, אז לוקחים רק חלק מ־${t}: ${L(`${fr(a,b)} × ${t} = ${a*t/b}`)}.`)}
+];
+
+/* ---------- נושא 6: חילוק ---------- */
+function lessonDiv(){return `
+<section class="sec"><h2>➗ מה זה לחלק בשבר?</h2>
+<p>${L(`2 ÷ ${fr(1,4)}`)} שואל: <b>כמה רבעים נכנסים ב־2?</b></p>
+${bar(8,4,'#1fb58f',300)}
+<p>בכל שלם יש 4 רבעים, אז ב־2 שלמים יש 8 רבעים: ${L(`2 ÷ ${fr(1,4)} = 8`)}</p>
+<div class="fun">🤯 מחלקים — והתוצאה <b>גדלה</b>! כי החלקים קטנים, אז הרבה מהם נכנסים.</div></section>
+
+<section class="sec"><h2>🔄 המספר ההופכי</h2>
+<p>כדי לקבל את <b>ההופכי</b> של שבר — מחליפים בין המונה למכנה:</p>
+<div class="chips"><span class="chip">${fr(3,4)} ⟵⟶ ${fr(4,3)}</span><span class="chip">${fr(2,5)} ⟵⟶ ${fr(5,2)}</span><span class="chip">${fr(1,6)} ⟵⟶ 6</span><span class="chip">${L(`5 = ${fr(5,1)}`)} ⟵⟶ ${fr(1,5)}</span></div>
+<div class="tip">💡 מספר כפול ההופכי שלו תמיד שווה 1: ${L(`${fr(3,4)} × ${fr(4,3)} = ${fr(12,12)} = 1`)}</div></section>
+
+<section class="sec"><h2>🪄 הכלל: משאירים — הופכים — כופלים</h2>
+<ul class="check"><li><b>משאירים</b> את השבר הראשון כמו שהוא.</li><li><b>הופכים</b> את סימן החילוק לכפל.</li><li><b>הופכים</b> את השבר השני (מונה ↔ מכנה).</li><li>ו<b>כופלים</b> כרגיל: מונה במונה, מכנה במכנה.</li></ul>
+<div class="eqbox">${fr(3,4)} ÷ ${fr(1,2)} = ${fr(3,4)} × ${fr(2,1)} = ${fr(6,4)} = ${mx(1,1,2)}</div>
+<p class="say">בדיקה: כמה חצאים נכנסים ב־${fr(3,4)}? חצי אחד ועוד חצי של חצי — אחד וחצי ✅</p>
+<h3>שבר חלקי מספר שלם</h3>
+<p>${L(`${fr(1,2)} ÷ 3`)} — חצי פיצה מתחלקת בין 3 ילדים:</p>
+<div class="eqbox">${fr(1,2)} ÷ 3 = ${fr(1,2)} × ${fr(1,3)} = ${fr(1,6)}</div>
+<p>כל ילד מקבל שישית מהפיצה. 🍕</p></section>
+
+<section class="sec"><h2>🤖 מכונת החילוק — צעד אחר צעד</h2>${machineHTML('div',[[3,4,1,2],[2,1,1,4],[1,2,3,1],[2,3,4,9],[5,6,5,12]])}</section>`}
+function initDiv(){machineInit('div')}
+const genDiv=[
+ ()=>{const b=rnd(2,9);let a=rnd(1,9);while(a===b)a=rnd(1,9);return mcF(`מהו ההופכי של ${fr(a,b)}?`,[b,a],[[a,b],[a,b+a],[b,a+b]],`מחליפים בין המונה למכנה: ההופכי של ${fr(a,b)} הוא ${fxs([b,a])}.`)},
+ ()=>{const k=rnd(2,6),b=rnd(2,5);return num(`כמה פעמים ${fr(1,b)} נכנס ב־${k}? כלומר: ${L(`${k} ÷ ${fr(1,b)}`)} = ?`,k*b,`בכל שלם יש ${b} חלקים של ${fr(1,b)}, אז ב־${k} שלמים: ${L(`${k} × ${b} = ${k*b}`)}.`)},
+ ()=>{const b=rnd(2,6),a=rnd(1,b-1),k=rnd(2,4);return frQ(`חשבו: ${L(`${fr(a,b)} ÷ ${k}`)} = ?`,a,b*k,`${L(`${fr(a,b)} ÷ ${k} = ${fr(a,b)} × ${fr(1,k)} = ${fr(a,b*k)}${tailEq(a,b*k)}`)}`)},
+ ()=>{const b=rnd(2,6),d=rnd(2,6),a=rnd(1,b-1),c=rnd(1,d-1);return frQ(`חשבו: ${L(`${fr(a,b)} ÷ ${fr(c,d)}`)} = ?<br><small>(מותר לכתוב שבר מדומה)</small>`,a*d,b*c,`משאירים, הופכים, כופלים: ${L(`${fr(a,b)} × ${fr(d,c)} = ${fr(a*d,b*c)}${tailEq(a*d,b*c)}`)}`)},
+ ()=>{const[a,b,c,d]=pick([[3,4,1,2],[2,3,1,6],[4,5,2,5],[5,6,1,3],[3,8,3,4],[1,2,1,4]]);return frQ(`חשבו: ${L(`${fr(a,b)} ÷ ${fr(c,d)}`)} = ?`,a*d,b*c,`${L(`${fr(a,b)} ÷ ${fr(c,d)} = ${fr(a,b)} × ${fr(d,c)} = ${fr(a*d,b*c)}${tailEq(a*d,b*c)}`)}`)},
+ ()=>{const b=rnd(3,7),d=rnd(3,7);let a=rnd(1,b-1),c=rnd(1,d-1);if(a===c&&b===d)c=d-c||1;return mc(`איזה תרגיל שווה ל־${L(`${fr(a,b)} ÷ ${fr(c,d)}`)}?`,L(`${fr(a,b)} × ${fr(d,c)}`),[L(`${fr(b,a)} × ${fr(c,d)}`),L(`${fr(a,b)} × ${fr(c,d)}`),L(`${fr(b,a)} × ${fr(d,c)}`)],`משאירים את הראשון (${fr(a,b)}), הופכים חילוק לכפל, והופכים את השני: ${fr(d,c)}.`)},
+ ()=>{const L2=rnd(2,6),[c,cup]=pick([[2,'חצי'],[4,'רבע']]);return num(`יש ${L2} ליטר מיץ. בכל כוס נכנס ${fr(1,c)} ליטר (${cup} ליטר). כמה כוסות אפשר למלא?`,L2*c,`${L(`${L2} ÷ ${fr(1,c)} = ${L2} × ${c} = ${L2*c}`)} כוסות.`)},
+ ()=>{const[a,b]=pick([[3,4],[2,3],[1,2],[4,5]]),k=pick([2,3,4]);return frQ(`${fr(a,b)} מפיצה מתחלקים שווה בשווה בין ${k} ילדים. איזה חלק מהפיצה כולה מקבל כל ילד?`,a,b*k,`${L(`${fr(a,b)} ÷ ${k} = ${fr(a,b)} × ${fr(1,k)} = ${fr(a,b*k)}${tailEq(a,b*k)}`)} מהפיצה.`)}
+];
+
+/* ---------- נושאים ---------- */
+const TOPICS=[
+ {id:'what',emoji:'🍕',title:'מה זה שבר?',sub:'מונה, מכנה, איך קוראים, ושבר מדומה',color:'#ff7a59',lesson:lessonWhat,init:initWhat,gens:genWhat},
+ {id:'eq',emoji:'🟰',title:'שברים שווים',sub:'הרחבה, צמצום, ומי גדול יותר',color:'#1fb58f',lesson:lessonEq,init:initEq,gens:genEq},
+ {id:'add',emoji:'➕',title:'חיבור שברים',sub:'מכנים שווים ומכנה משותף',color:'#7c4dff',lesson:lessonAdd,init:initAdd,gens:genAdd},
+ {id:'sub',emoji:'➖',title:'חיסור שברים',sub:'כולל חיסור משלם',color:'#e69500',lesson:lessonSub,init:initSub,gens:genSub},
+ {id:'mul',emoji:'✖️',title:'כפל שברים',sub:'שבר מכמות ושבר כפול שבר',color:'#2f80ed',lesson:lessonMul,init:initMul,gens:genMul},
+ {id:'div',emoji:'➗',title:'חילוק שברים',sub:'משאירים, הופכים, כופלים',color:'#e0457b',lesson:lessonDiv,init:initDiv,gens:genDiv}
+];
+const T={};TOPICS.forEach(t=>T[t.id]=t);
+T.final={id:'final',emoji:'🏆',title:'האתגר הגדול',sub:'שאלות מכל הנושאים',color:'#a35cf0'};
+const finalQuiz=()=>shuffle(TOPICS.flatMap(t=>makeQuiz(t.gens,2)));
+
+
+/* ---------- ממשק ---------- */
+const app=$('#app');
+function updateStars(){const all=[...TOPICS.map(t=>t.id),'final'];const s=all.reduce((x,id)=>x+((progress[id]||{}).stars||0),0);$('#starCount').textContent=`⭐ ${s} / ${all.length*3}`}
+function home(){
+  app.innerHTML=`<section class="hero"><h1>🍕 <span>עולם השברים</span></h1><p>מה זה שבר, איך קוראים אותו, ואיך עושים חיבור, חיסור, כפל וחילוק. לומדים, עושים מבחן ואוספים כוכבים!</p></section>
+  <div class="grid">${TOPICS.map(t=>`<button class="tcard" style="--tc:${t.color}" data-go="${t.id}"><div class="em">${t.emoji}</div><h3>${t.title}</h3><p>${t.sub}</p><div class="st">${starsStr((progress[t.id]||{}).stars)}</div></button>`).join('')}
+  <button class="tcard final" style="--tc:#a35cf0" data-quiz="final"><div class="em">🏆</div><h3>האתגר הגדול</h3><p>12 שאלות מכל הנושאים — מי יצליח לקבל 3 כוכבים?</p><div class="st">${starsStr((progress.final||{}).stars)}</div></button></div>`;
+  updateStars();window.scrollTo(0,0);
+}
+function topic(id){
+  const t=T[id];
+  app.innerHTML=`<button class="back" data-go="home">→ חזרה לתפריט</button>
+  <section class="thead" style="--tc:${t.color}"><div class="big">${t.emoji}</div><h1>${t.title}</h1><p>${t.sub}</p><button class="btn" data-quiz="${id}">🎯 קפיצה ישר למבחן</button></section>
+  ${t.lesson()}<div class="cta"><p>סיימתם ללמוד? בואו נראה כמה אתם יודעים!</p><button class="btn" data-quiz="${id}">🎯 למבחן!</button></div>`;
+  t.init();window.scrollTo(0,0);
+}
+let Q=null;
+function startQuiz(id){const qs=id==='final'?finalQuiz():makeQuiz(T[id].gens,8);Q={id,qs,i:0,score:0,locked:false};renderQ()}
+function renderQ(){
+  const t=T[Q.id],q=Q.qs[Q.i];Q.locked=false;
+  const body=q.kind==='mc'
+   ?`<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-opt="${k}">${typeof o.t==='number'?L(fmt(o.t)):o.t}</button>`).join('')}</div>`
+   :q.kind==='fr'?`<div class="numrow" style="direction:ltr;justify-content:center"><span class="fr fin"><input id="fn" inputmode="numeric" autocomplete="off" placeholder="מונה"><input id="fd" inputmode="numeric" autocomplete="off" placeholder="מכנה"></span><button class="btn" id="chk">בדיקה ✓</button></div><p class="say" style="font-size:.9rem;text-align:center">התשובה מספר שלם? כתבו אותו למעלה והשאירו את המכנה ריק.</p>`
+   :`<div class="numrow"><input id="ans" class="ans ltr" inputmode="numeric" autocomplete="off" placeholder="?"><button class="btn" id="chk">בדיקה ✓</button></div>`;
+  app.innerHTML=`<button class="back" data-go="${Q.id==='final'?'home':Q.id}">→ ${Q.id==='final'?'לתפריט':'חזרה לשיעור'}</button>
+  <section class="qwrap" style="--tc:${t.color}"><div class="qtop"><span>${t.emoji} ${t.title}</span><span>שאלה ${Q.i+1} מתוך ${Q.qs.length}</span></div>
+  <div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <div class="qcard"><div class="qtext">${q.q}</div>${body}<div id="fb"></div></div></section>`;
+  if(q.kind==='fr'){const n=$('#fn'),d=$('#fd');n.focus({preventScroll:true});n.addEventListener('keydown',e=>{if(e.key==='Enter')d.focus()});d.addEventListener('keydown',e=>{if(e.key==='Enter')checkFr()});$('#chk').onclick=checkFr}
+  if(q.kind==='num'){const a=$('#ans');a.focus({preventScroll:true});a.addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()});$('#chk').onclick=checkNum}
+  window.scrollTo(0,0);
+}
+const praise=['מעולה! 🌟','בול! 🎯','כל הכבוד! 👏','גאון! 🧠','יפה מאוד! ✨','אלוף! 🏅'],oops=['כמעט! 💪','לא נורא, לומדים מזה 🌱','אופס! בואו נבין למה 🔍'];
+function showFb(ok,extra){
+  const q=Q.qs[Q.i],last=Q.i===Q.qs.length-1;
+  if(ok)Q.score++;
+  $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${pick(ok?praise:oops)}</b>${extra||''}<div>${q.explain}</div><button class="btn" data-next>${last?'לסיכום 🏁':'לשאלה הבאה ←'}</button></div>`;
+  $('#fb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function chooseOpt(k){
+  if(Q.locked)return;Q.locked=true;const q=Q.qs[Q.i];
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('right');else if(i===k)b.classList.add('wrong')});
+  showFb(q.opts[k].ok);
+}
+function checkNum(){
+  if(Q.locked)return;const q=Q.qs[Q.i],inp=$('#ans'),v=parseInt(inp.value.replace(/[,\s]/g,''),10);
+  if(isNaN(v)){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');return}
+  Q.locked=true;inp.disabled=true;$('#chk').disabled=true;
+  const ok=v===q.ans;showFb(ok,ok?'':`<div>התשובה הנכונה: ${L(fmt(q.ans))}</div>`);
+}
+function checkFr(){
+  if(Q.locked)return;const q=Q.qs[Q.i],fn=$('#fn'),fd=$('#fd'),n=parseInt(fn.value,10),dr=fd.value.trim(),d=dr===''?1:parseInt(dr,10);
+  if(isNaN(n)||isNaN(d)||d<=0||n<0){const t=isNaN(n)||n<0?fn:fd;t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');return}
+  Q.locked=true;fn.disabled=fd.disabled=true;$('#chk').disabled=true;
+  const eq=n*q.ans[1]===d*q.ans[0],simp=gcd(n,d)===1,[ra,rb]=red(q.ans[0],q.ans[1]),right=rb===1?L(ra):fr(ra,rb),ok=eq&&(!q.strict||simp);
+  let extra='';
+  if(!ok)extra=eq?`<div>השבר שווה, אבל אפשר לצמצם עוד! התשובה המצומצמת: ${right}</div>`:`<div>התשובה הנכונה: ${right}</div>`;
+  else if(!simp&&d!==1)extra=`<div>נכון! ואפשר גם לצמצם: ${right}</div>`;
+  showFb(ok,extra);
+}
+function confetti(){for(let i=0;i<36;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(['🎉','⭐','✨','🎊','💎']);s.style.left=rnd(0,96)+'vw';s.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+function finish(){
+  const n=Q.qs.length,pct=Math.round(Q.score/n*100),stars=pct>=90?3:pct>=70?2:pct>=40?1:0;
+  const old=progress[Q.id]||{};if(stars>=(old.stars||0)||pct>(old.best||0)){progress[Q.id]={stars:Math.max(stars,old.stars||0),best:Math.max(pct,old.best||0)};store.set(progress)}
+  const msg=['לא נורא! קראו שוב את השיעור ונסו שוב — בטוח תצליחו 💪','התחלה טובה! עוד קצת תרגול ותגיעו רחוק 🌱','יפה מאוד! כמעט שם! 🚀','מושלם! שליטה מלאה בנושא! 🏆'][stars];
+  app.innerHTML=`<section class="res"><div class="big">${starsStr(stars)}</div><h2>${Q.score} מתוך ${n} נכונות</h2><p>${msg}</p><p class="say">השיא שלכם: ${progress[Q.id]?progress[Q.id].best:pct}%</p>
+  <div class="btns"><button class="btn" data-quiz="${Q.id}">🔄 עוד סיבוב (שאלות חדשות!)</button>${Q.id==='final'?'':`<button class="btn alt" data-go="${Q.id}">📖 חזרה לשיעור</button>`}<button class="btn alt" data-go="home">🏠 לתפריט</button></div></section>`;
+  updateStars();if(stars>=2)confetti();window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){const id=g.dataset.go;id==='home'?home():topic(id);return}
+  const q=e.target.closest('[data-quiz]');if(q){startQuiz(q.dataset.quiz);return}
+  const o=e.target.closest('[data-opt]');if(o){chooseOpt(+o.dataset.opt);return}
+  if(e.target.closest('[data-next]')){Q.i++;Q.i>=Q.qs.length?finish():renderQ()}
+});
+(function(){const sy=['½','¾','⅓','¼','⅝','+','−','×','÷','='],bg=$('#bg');for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=pick(sy);s.style.left=rnd(0,96)+'%';s.style.fontSize=rnd(28,80)+'px';s.style.animationDuration=rnd(22,45)+'s';s.style.animationDelay='-'+rnd(0,40)+'s';bg.appendChild(s)}})();
+home();
+</script>
+</body>
+</html>
